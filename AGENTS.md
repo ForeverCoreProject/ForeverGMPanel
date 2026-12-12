@@ -13,6 +13,7 @@ in Lua against the WoW client API. It has GuildOS's look. The cross-tree agreeme
 | `make install WOW_ADDONS=...` | symlink this checkout into the game's AddOns folder |
 | `make package` | `dist/Overseer-<version>.zip` |
 | `make clean` | remove `dist/` |
+| `make data` | regenerate `Data/*.lua` (`tools/gendata.py`; needs the kind cluster's world DB and the client's DB2 files) |
 
 There is no lint target, by the tree-wide rule.
 
@@ -37,6 +38,9 @@ Load order is `Overseer.toc`. The global table is `Overseer` (`local O = Oversee
   as cards. `UI/Window.lua`, `UI/Bar.lua`, `UI/Minimap.lua`.
 - `Screens/*.lua`: custom screens (Desk, Tickets, Console, Gift, Search, Settings), registered with `UI:Screen`.
 - `tests/wow.lua`: the stubbed client. `tests/run.lua`: the tests.
+- `Data/*.lua`: **generated** by `tools/gendata.py` (with `tools/db2.py`, a WDC5 reader) from the world database
+  (read-only SELECTs) and the client's DB2 files; never edit by hand, run `make data`. Class trainer spells, skills,
+  and object display -> model FileDataID. Nothing comes from ForeverGMPanel (no license).
 
 ## Conventions
 

@@ -184,6 +184,23 @@ check(#O.Catalog:Search("wipe") == 1, "search finds wipefleet by a tag")
 -- The new cheats are toggles the GM bar can show.
 for _, id in ipairs({ "me.casttime", "me.power", "me.waterwalk", "me.taxi" }) do check(O.State.TOGGLES[id] ~= nil, id .. " is a toggle") end
 
+------------------------------------------------------------------ generated data (tools/gendata.py)
+local DATA = O.Data
+eq(DATA.classes[8], "Mage", "class names come from ChrClasses")
+local frostbolt
+for _, s in ipairs(DATA.classSpells[8] or {}) do if s[1] == 116 then frostbolt = s end end
+check(frostbolt and frostbolt[3] == "Frostbolt" and frostbolt[2] == 4, "a mage trainer teaches Frostbolt (116) at 4, named from SpellName")
+local sorted = true
+for cls, list in pairs(DATA.classSpells) do
+    for i = 2, #list do if list[i][2] < list[i - 1][2] then sorted = false end end
+end
+check(sorted, "class spells are in level order")
+local skillNames = {}
+for _, g in ipairs(DATA.skills) do for _, s in ipairs(g[2]) do skillNames[s[1]] = s[2] end end
+eq(skillNames[333], "Enchanting", "skills are named from SkillLine")
+eq(DATA.skills[1][1], "Professions", "professions come first")
+eq(DATA.objectModels[1], 196979, "an object display's model FileDataID")
+
 ------------------------------------------------------------------ items
 local it = O.Items.ParseLine("19019 - |cffffffff|Hitem:19019::::::::::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r")
 eq(it and it.id, 19019, "a lookup line's id")

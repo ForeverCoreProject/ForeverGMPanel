@@ -65,6 +65,11 @@ Then `/ov` in game.
 the transport, the catalog, gifting and every screen. Needs `lua` (5.1 or newer). It can't stand in for the game,
 so anything visual still needs a look in the client.
 
+`Data/` is generated: `make data` rebuilds it with `tools/gendata.py` from the server's world database (the
+spells each class trainer teaches, the display ids objects use) and the client's DB2 files (spell, class and skill
+names, object models). It only reads; the defaults point at the kind cluster and `~/forever-server/data/dbc/enUS`,
+and `--mysql` / `--dbc` change them.
+
 See [docs/DESIGN.md](docs/DESIGN.md) for the design and what comes next, and [AGENTS.md](AGENTS.md) for how
 the code is laid out.
 

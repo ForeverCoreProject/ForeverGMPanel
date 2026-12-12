@@ -9,6 +9,9 @@
 
 # Core: namespace, look, transport, the command catalog
 Core\Init.lua
+Data\ClassSpells.lua
+Data\Skills.lua
+Data\ObjectModels.lua
 Core\Palette.lua
 Core\Style.lua
 Core\Transport.lua
