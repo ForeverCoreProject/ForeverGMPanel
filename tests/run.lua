@@ -219,6 +219,23 @@ check(W.popup and W.popup:find("ban character Arthas 1d botting", 1, true), "a b
 W.advance(0.3)
 eq(#W.sent, sends, "nothing is sent before Yes")
 
+------------------------------------------------------------------ the GM bar moves by any part of it
+local bar = OverseerBar
+check(bar and bar:IsShown(), "the GM bar is shown by default")
+local dragBg = bar.__scripts.OnDragStart and bar.__scripts.OnDragStop
+check(dragBg ~= nil, "the bar's background starts a drag")
+local buttons, draggableButtons = 0, 0
+-- Every button laid on the bar drags it too: find them by the toggles and the crest the bar keeps.
+for _, b in ipairs(bar.toggles or {}) do
+    buttons = buttons + 1
+    if b.__scripts.OnDragStart then draggableButtons = draggableButtons + 1 end
+end
+check(buttons > 0 and draggableButtons == buttons, "the toggle buttons drag the bar too")
+O.db.bar.left, O.db.bar.top = nil, nil
+bar.__scripts.OnDragStart(bar)
+bar.__scripts.OnDragStop(bar)
+eq(O.db.bar.left, 100, "dropping the bar saves where it is")
+
 ------------------------------------------------------------------
 print(string.format("%d passed, %d failed", passed, failed))
 os.exit(failed == 0 and 0 or 1)

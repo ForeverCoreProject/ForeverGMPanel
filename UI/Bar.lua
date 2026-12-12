@@ -2,7 +2,7 @@
 -- Overseer - the GM bar: a small draggable strip for use while playing.
 --   [O]  GM  Vis  Fly  God  |  Speed 1 3 10  |  Who?  Gift
 -- Toggles light up when on; dim while unknown. Who? opens the player card for your target, Gift the gift
--- screen. Drag the bar by its crest; right-click the crest to hide it (/ov bar brings it back).
+-- screen. Drag the bar by any part of it; right-click the crest to hide it (/ov bar brings it back).
 ----------------------------------------------------------------------
 local O = Overseer
 local UI = O.UI
@@ -26,7 +26,24 @@ local function build()
     f:SetMovable(true)
     f:SetClampedToScreen(true)
     f:EnableMouse(true)
+    -- Overseer saves the position itself; the client's own layout cache would fight it.
+    if f.SetDontSavePosition then f:SetDontSavePosition(true) end
     Style:Paint(f, "window")
+
+    -- Drag the bar by any part of it: its background, the crest, or any button (a click without movement
+    -- is still a click).
+    local function startMove() f:StartMoving() end
+    local function stopMove()
+        f:StopMovingOrSizing()
+        local p = O.db.bar
+        p.left, p.top = f:GetLeft(), f:GetTop()
+    end
+    local function draggable(frame)
+        frame:RegisterForDrag("LeftButton")
+        frame:SetScript("OnDragStart", startMove)
+        frame:SetScript("OnDragStop", stopMove)
+    end
+    draggable(f)
 
     local crest = CreateFrame("Button", nil, f)
     crest:SetSize(26, 26)
@@ -38,21 +55,16 @@ local function build()
     local letter = UI:Text(crest, 13, "windowTitle", C.crestInk)
     letter:SetPoint("CENTER")
     letter:SetText("O")
-    crest:RegisterForDrag("LeftButton")
     crest:RegisterForClicks("LeftButtonUp", "RightButtonUp")
-    crest:SetScript("OnDragStart", function() f:StartMoving() end)
-    crest:SetScript("OnDragStop", function()
-        f:StopMovingOrSizing()
-        local p = O.db.bar
-        p.left, p.top = f:GetLeft(), f:GetTop()
-    end)
+    draggable(crest)
     crest:SetScript("OnClick", function(_, btn)
         if btn == "RightButton" then Bar:SetShown(false) else O.Window:Toggle() end
     end)
-    UI:Tooltip(crest, "Overseer", { "Click: open the window", "Drag: move the bar", "Right-click: hide the bar (/ov bar)" })
+    UI:Tooltip(crest, "Overseer", { "Click: open the window", "Drag anywhere on the bar: move it", "Right-click: hide the bar (/ov bar)" })
 
     local x = 38
     local function add(b, gap)
+        draggable(b)
         b:SetPoint("LEFT", x, 0)
         x = x + b:GetWidth() + (gap or 3)
         return b
