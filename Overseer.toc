@@ -1,0 +1,36 @@
+## Interface: 16001
+## Title: |cffFFD700Overseer|r |cff888888GM Tools|r
+## Notes: Game master tools for TrinityCore servers: find a player, creature, item or place, then act on it.
+## Author: blairham
+## Version: 0.0.0-dev
+## SavedVariables: OverseerDB
+## DefaultState: enabled
+## X-License: MIT
+
+# Core: namespace, look, transport, the command catalog
+Core\Init.lua
+Core\Palette.lua
+Core\Style.lua
+Core\Transport.lua
+Core\Log.lua
+Core\Catalog.lua
+Core\Items.lua
+Core\State.lua
+
+# Widgets and the window
+UI\Widgets.lua
+UI\Rooms.lua
+UI\ActionList.lua
+UI\Window.lua
+UI\Bar.lua
+UI\Minimap.lua
+
+# Screens
+Screens\Desk.lua
+Screens\Console.lua
+Screens\Gift.lua
+Screens\Search.lua
+Screens\Settings.lua
+
+# Last: start everything once the saved variables are in
+Core\Boot.lua

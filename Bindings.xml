@@ -1,0 +1,5 @@
+<Bindings>
+  <Binding name="OVERSEER_TOGGLE" header="OVERSEER" category="ADDONS">
+    Overseer.Window:Toggle()
+  </Binding>
+</Bindings>

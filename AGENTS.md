@@ -1,0 +1,56 @@
+# AGENTS.md — Overseer
+
+A GM addon for TrinityCore (ForeverCore, the WoW: Forever client, Classic 1.60.1, `## Interface: 16001`), written
+in Lua against the WoW client API. It has GuildOS's look. The cross-tree agreements in
+`~/Developer/github.com/blairham/AGENTS.md` apply; this file adds what is specific to this repo.
+
+## Quick reference
+
+| Target | Does |
+|---|---|
+| `make test` | headless tests: `lua tests/run.lua .` |
+| `make check` | same as test (what CI would run) |
+| `make install WOW_ADDONS=...` | symlink this checkout into the game's AddOns folder |
+| `make package` | `dist/Overseer-<version>.zip` |
+| `make clean` | remove `dist/` |
+
+There is no lint target, by the tree-wide rule.
+
+## Layout
+
+Load order is `Overseer.toc`. The global table is `Overseer` (`local O = Overseer` in every file).
+
+- `Core/Init.lua`: namespace, game events (`O:On`), the addon's message bus (`O:Listen` / `O:Fire`), saved-variable
+  defaults, `O:Module`, and the `/ov` slash command.
+- `Core/Palette.lua`, `Core/Style.lua`: colors, fonts, nine- and three-slice art. Adapted from GuildOS (MIT).
+- `Core/Transport.lua`: **how commands reach the server.** TrinityCore's `AddonChannelCommandHandler`, prefix
+  `TrinityCore`, `i<echo><cmd>` out and `a/m/o/f<echo>` back; a probe at login, a rate limit, timeouts, and the chat
+  fallback. Read its header before touching it.
+- `Core/Catalog.lua`: **every action as data.** A new action is usually a new table row, not new UI code.
+- `Core/Items.lua`: item and item-set lookup (parsing the server's lines) and the gift commands.
+- `Core/State.lua`: the GM toggles as last set (the server has no "tell me my toggles" command).
+- `Core/Log.lua`: the command log. `Core/Boot.lua`: runs every module's `Init` at `ADDON_LOADED`.
+- `UI/Widgets.lua`: the widget kit. `UI/Rooms.lua`: rooms and entries. `UI/ActionList.lua`: catalog actions drawn
+  as cards. `UI/Window.lua`, `UI/Bar.lua`, `UI/Minimap.lua`.
+- `Screens/*.lua`: custom screens (Desk, Console, Gift, Search, Settings), registered with `UI:Screen`.
+- `tests/wow.lua`: the stubbed client. `tests/run.lua`: the tests.
+
+## Conventions
+
+- **Every command and argument order is checked against ForeverCore's `src/server/scripts/Commands/cs_*.cpp`**
+  before it goes in the catalog. Hand-parsed handlers (`char const* args`) are where orders and required arguments
+  hide. Note what needs a target (`target = "player"|"creature"|"object"`) on the action.
+- Lua 5.1 only (the client's). Avoid `goto`, integer division, `//`, and `global` as a name. The tests run on any
+  Lua 5.1+.
+- US English in code, comments and the interface. Short, plain labels that say what happens ("Summon to me", not
+  "Summon").
+- Nothing GPL is copied in. GMGenie (GPLv3) is a feature list only: rebuild from its README and from the server's
+  replies, never with its source open alongside. GuildOS (MIT) can be copied with its notice kept in `LICENSE`.
+- Saved state is in `OverseerDB`; new keys get a default in `O.DEFAULTS`.
+
+## Testing
+
+- `make test` before every commit; add a test with every catalog row, parser or transport change.
+- The stubbed frames make unknown capitalized methods no-ops, so the tests catch Overseer's own mistakes, not
+  misuse of the real widget API. Visual work still needs the client.
+- When a test is added for a fix, break the fix and watch the test fail before trusting it.
