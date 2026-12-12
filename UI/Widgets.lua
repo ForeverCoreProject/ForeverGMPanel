@@ -345,6 +345,7 @@ function UI:StatusInk(status)
     elseif status == "fail" then return C.inkBad, "Failed"
     elseif status == "timeout" then return C.inkWarn, "No answer"
     elseif status == "waiting" then return C.inkWarn, "Waiting for the connection"
+    elseif status == "queued" then return C.paperSoft, "Waiting its turn"
     end
     return C.paperSoft, "Running"
 end

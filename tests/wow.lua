@@ -99,6 +99,8 @@ function StaticPopup_Show(_, text) M.popup = text; return { } end
 function ReloadUI() end
 function geterrorhandler() return function(e) error(e, 0) end end
 function hooksecurefunc() end
+M.filters = {}
+function ChatFrame_AddMessageEventFilter(event, fn) M.filters[event] = fn end
 date = os.date
 
 C_ChatInfo = {

@@ -413,6 +413,38 @@ local tcard = tl.cards["tr.lookup"]
 tl:ShowResult(tcard, { status = "ok", cmd = "lookup tele storm", lines = { "|cffffffff|Htele:1|h[Stormwind]|h|r" } })
 check(not tcard.out:GetText():find("|cffffffff", 1, true), "a card's output has no white left in it")
 
+------------------------------------------------------------------ chat mode: one command at a time
+-- The Forever client drops addon whispers, so in practice Overseer runs over chat. A ticket refresh sends three
+-- lists; over chat only timing ties output to a command, so they must go one at a time.
+T:SetMode("chat", nil)
+W.advance(5)
+for _ = 1, 4 do W.advance(T.CHAT_WINDOW + 0.1) end   -- let anything queued finish
+W.advance(T.TIMEOUT + 1)                               -- and addon requests nobody answered time out
+check(not TK.refreshing and T:ChatQueueSize() == 0, "nothing in flight before the chat test")
+local chatBefore = #W.chat
+TK:Refresh()
+eq(#W.chat - chatBefore, 1, "over chat, a refresh sends one list at a time")
+eq(W.chat[#W.chat].text, ".ticket bug list", "the bug list first")
+eq(T:ChatQueueSize(), 2, "the other two wait their turn")
+local filter = W.filters.CHAT_MSG_SYSTEM
+check(filter ~= nil, "a chat filter is registered")
+local bugLine = listLine(21, "Uther", "1m")
+check(filter(nil, "CHAT_MSG_SYSTEM", bugLine) == true, "a background list line is hidden from chat")
+W.fire("CHAT_MSG_SYSTEM", bugLine)
+W.advance(T.CHAT_WINDOW + 0.1)
+eq(W.chat[#W.chat].text, ".ticket complaint list", "then the complaint list")
+W.fire("CHAT_MSG_SYSTEM", listLine(3, "Kael", "2m"))
+W.advance(T.CHAT_WINDOW + 0.1)
+eq(W.chat[#W.chat].text, ".ticket suggestion list", "then the suggestion list")
+W.advance(T.CHAT_WINDOW + 0.1)
+check(TK.list["bug:21"] ~= nil, "the bug ticket is filed as a bug")
+check(TK.list["complaint:3"] ~= nil, "the complaint is filed as a complaint, not under the last list sent")
+eq(TK.list["suggestion:3"], nil, "and not as a suggestion")
+-- A command the GM runs prints in chat as usual.
+T:Run("gps")
+check(not filter(nil, "CHAT_MSG_SYSTEM", "You are at Stormwind"), "a command run by hand still prints")
+W.advance(T.CHAT_WINDOW + 0.1)
+
 ------------------------------------------------------------------ the GM bar moves by any part of it
 local bar = OverseerBar
 check(bar and bar:IsShown(), "the GM bar is shown by default")

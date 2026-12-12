@@ -15,6 +15,11 @@
 -- At login Overseer pings on each way an addon message can leave the client (a whisper to yourself, then
 -- guild, party, raid) and keeps the first the server answers. If none answers, it falls back to typing
 -- ".command" into chat and attributing the system messages that follow; output is then best-effort.
+--
+-- On the WoW: Forever client the addon channel does not work as shipped: its addon whispers never reach the
+-- server (only party, raid and guild addon messages do), and it often raises no CHAT_MSG_ADDON for the server's
+-- whispered replies (both found by the ForeverBots add-on on build 70658). So chat is the normal path there,
+-- and chat-mode commands run strictly one at a time so each one's output is its own.
 ----------------------------------------------------------------------
 local O = Overseer
 local T = O:Module("Transport")
@@ -34,6 +39,7 @@ local waiting = {}    -- requests made before the probe resolved
 local outbox  = {}    -- addon sends waiting for the rate limit
 local seq     = 0
 local chatReq         -- the chat-mode request collecting system messages
+local chatQueue = {}  -- chat-mode requests waiting their turn (one at a time, or their output would mix)
 local probe           -- { echo, channel, index, candidates }
 
 ----------------------------------------------------------------------
@@ -111,7 +117,11 @@ local function finish(req, status)
     req.status = status
     req.finished = T:Now()
     if req.echo and pending[req.echo] == req then pending[req.echo] = nil end
-    if chatReq == req then chatReq = nil end
+    if chatReq == req then
+        chatReq = nil
+        local nextReq = table.remove(chatQueue, 1)
+        if nextReq then T.startChat(nextReq) end
+    end
     if req.cb then
         local ok, err = pcall(req.cb, req)
         if not ok and geterrorhandler then geterrorhandler()(err) end
@@ -120,8 +130,9 @@ local function finish(req, status)
     O:Fire("LOG_CHANGED", req)
 end
 
-local function sendChat(req)
-    if chatReq and not chatReq.finished then finish(chatReq, "done") end
+-- Over chat nothing ties a system message to the command that caused it except timing, so chat-mode
+-- commands go one at a time: each gets CHAT_WINDOW seconds of system messages to itself, then the next goes.
+function T.startChat(req)
     req.status, req.started, req.via = "sent", T:Now(), "chat"
     chatReq = req
     -- A whisper to yourself, not SAY: the server parses commands on every chat type, a text it does not take
@@ -134,6 +145,17 @@ local function sendChat(req)
     end)
     O:Fire("LOG_CHANGED", req)
 end
+
+local function sendChat(req)
+    if chatReq and not chatReq.finished then
+        req.status, req.via = "queued", "chat"
+        chatQueue[#chatQueue + 1] = req
+        O:Fire("LOG_CHANGED", req)
+        return
+    end
+    T.startChat(req)
+end
+function T:ChatQueueSize() return #chatQueue end
 
 local function sendAddon(req)
     local echo = nextEcho()
@@ -206,12 +228,24 @@ function T:OnAddonMessage(prefix, text, _channel, _sender)
     end
 end
 
-function T:OnSystemMessage(text)
+local function collecting()
     local req = chatReq
-    if req and not req.finished and self:Now() - req.started <= self.CHAT_WINDOW then
+    if req and not req.finished and T:Now() - req.started <= T.CHAT_WINDOW then return req end
+end
+
+function T:OnSystemMessage(text)
+    local req = collecting()
+    if req then
         req.lines[#req.lines + 1] = text
         O:Fire("REQUEST_OUTPUT", req)
     end
+end
+
+-- A chat frame filter: hide the system messages of a background request (a ticket refresh) from chat. What
+-- the GM ran by hand still prints, as it would have had they typed it.
+function T:ShouldHide(text)
+    local req = collecting()
+    return req ~= nil and req.quiet == true
 end
 
 ----------------------------------------------------------------------
@@ -280,7 +314,7 @@ function T:Describe()
     if self.mode == "addon" then
         return "Connected through the addon channel", "ok"
     elseif self.mode == "chat" then
-        return "Using chat commands (the addon channel did not answer)", "warn"
+        return "Using chat commands: the addon channel did not answer (the Forever client drops addon whispers)", "warn"
     elseif self.mode == "probing" then
         return "Testing the connection to the server...", "info"
     end
@@ -295,6 +329,9 @@ function T:Init()
     end
     O:On("CHAT_MSG_ADDON", function(_, ...) T:OnAddonMessage(...) end)
     O:On("CHAT_MSG_SYSTEM", function(_, text) T:OnSystemMessage(text) end)
+    if ChatFrame_AddMessageEventFilter then
+        ChatFrame_AddMessageEventFilter("CHAT_MSG_SYSTEM", function(_, _, text) return T:ShouldHide(text) end)
+    end
     local started = false
     O:On("PLAYER_ENTERING_WORLD", function()
         if started then return end
@@ -305,7 +342,7 @@ end
 
 -- Tests only: forget everything.
 function T:_Reset()
-    pending, waiting, outbox, seq, chatReq, probe = {}, {}, {}, 0, nil, nil
+    pending, waiting, outbox, seq, chatReq, probe, chatQueue = {}, {}, {}, 0, nil, nil, {}
     credit = 1
     self.mode, self.channel = "unknown", nil
 end

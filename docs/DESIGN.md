@@ -111,6 +111,13 @@ the first that answers, rate-limits sends, and times requests out. If nothing an
 `.command` as a whisper to yourself (never SAY: an unrecognized command is then not said aloud) and credits the
 system messages that follow.
 
+**But not on the Forever client, as found in game (2026-12-12):** its addon whispers never reach the server and
+it often raises no `CHAT_MSG_ADDON` for whispered replies (the ForeverBots add-on documents both), so every
+command fell back to chat. Overseer now runs chat-mode commands one at a time (their output is matched by
+timing) and hides background output (ticket refreshes) from the chat frame. The real fix is server-side: let
+`AddonChannelCommandHandler` take requests from the sender's own group/guild addon message, or a dedicated
+prefix, and answer as marked system lines the addon hides, as ForeverBots does for its own prefixes.
+
 **Still worth a ForeverCore script later**, for what no command answers cleanly: a structured online-player list,
 my RBAC permission set (to hide actions I can't use), my GM toggle state, full target info, item-set pieces (the
 client has no API for them), and a near-me spawn list. Those would be new `.overseer ...` commands that print
