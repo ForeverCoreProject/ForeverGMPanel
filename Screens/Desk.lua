@@ -109,7 +109,7 @@ UI:Screen("desk", { Build = function(parent)
             local req = entries[i]
             if req then
                 local ink, word = UI:StatusInk(req.status)
-                fs:SetText(string.format("%s%s|r  %s  .%s", O:ColorCode(ink), word, req.time or "", req.cmd))
+                fs:SetText(UI:ForPaper(string.format("%s%s|r  %s  .%s", O:ColorCode(ink), word, req.time or "", req.cmd)))
             else
                 fs:SetText(i == 1 and "Nothing yet. Every command Overseer runs shows here and in the Console." or "")
             end

@@ -231,12 +231,12 @@ function UI:ActionList(parent, opts)
 
     function list:ShowResult(card, req)
         local ink, word = UI:StatusInk(req.status)
-        card.status:SetText(word .. "  ." .. req.cmd)
+        card.status:SetText(UI:ForPaper(word .. "  ." .. req.cmd))
         card.status:SetTextColor(ink.r, ink.g, ink.b)
         local lines = {}
         for i = 1, math.min(#req.lines, MAX_LINES) do lines[i] = req.lines[i] end
         if #req.lines > MAX_LINES then lines[#lines + 1] = string.format("... %d more lines in the Console", #req.lines - MAX_LINES) end
-        card.out:SetText(table.concat(lines, "\n"))
+        card.out:SetText(UI:ForPaper(table.concat(lines, "\n")))
         self:Relayout()
     end
 

@@ -309,6 +309,36 @@ function UI:Line(parent, color, layer)
 end
 
 -- A status color on the paper for a request status.
+----------------------------------------------------------------------
+-- Server text on parchment. The server colors its own lines (|cAARRGGBB ... |r) for the dark chat frame:
+-- white names, pale links. On the paper those vanish, so every inline color too light to read is darkened,
+-- keeping its hue, until it has 4.5:1 contrast with the paper. Dark colors are left alone.
+----------------------------------------------------------------------
+local function linear(v) return v <= 0.03928 and v / 12.92 or ((v + 0.055) / 1.055) ^ 2.4 end
+local function luminance(r, g, b) return 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b) end
+UI.luminance = luminance
+
+function UI.ContrastOnPaper(r, g, b)
+    local p = C.paper
+    local lp, lc = luminance(p.r, p.g, p.b), luminance(r, g, b)
+    local hi, lo = math.max(lp, lc), math.min(lp, lc)
+    return (hi + 0.05) / (lo + 0.05)
+end
+
+function UI.ReadableOnPaper(r, g, b)
+    local k = 1
+    while UI.ContrastOnPaper(r * k, g * k, b * k) < 4.5 and k > 0.05 do k = k * 0.9 end
+    return r * k, g * k, b * k
+end
+
+function UI:ForPaper(text)
+    return (tostring(text or ""):gsub("|c(%x%x)(%x%x)(%x%x)(%x%x)", function(a, rr, gg, bb)
+        local r, g, b = tonumber(rr, 16) / 255, tonumber(gg, 16) / 255, tonumber(bb, 16) / 255
+        r, g, b = UI.ReadableOnPaper(r, g, b)
+        return string.format("|c%s%02x%02x%02x", a, math.floor(r * 255 + 0.5), math.floor(g * 255 + 0.5), math.floor(b * 255 + 0.5))
+    end))
+end
+
 function UI:StatusInk(status)
     if status == "ok" then return C.inkOk, "Done"
     elseif status == "done" then return C.inkInfo, "Sent"

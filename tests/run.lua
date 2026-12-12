@@ -367,6 +367,26 @@ ts:Do("assign", UnitName("player"))
 W.advance(1)
 check(sentSince(before, "ticket bug assign 11 Gamemaster"), "Assign to me sends the command")
 
+------------------------------------------------------------------ server colors on parchment
+local UIx = O.UI
+check(UIx.ContrastOnPaper(1, 1, 1) < 2, "white on the paper is unreadable (the instrument can say so)")
+local white = UIx:ForPaper("|cffffffffStormwind|r")
+local wr, wg, wb = white:match("|cff(%x%x)(%x%x)(%x%x)")
+check(wr and UIx.ContrastOnPaper(tonumber(wr, 16) / 255, tonumber(wg, 16) / 255, tonumber(wb, 16) / 255) >= 4.5,
+      "white server text is darkened to 4.5:1 on the paper (" .. white .. ")")
+check(white:find("Stormwind|r", 1, true) ~= nil, "the words and the reset are kept")
+local epic = UIx:ForPaper("|cffa335ee[Thunderfury]|r")
+local er, eg, eb = epic:match("|cff(%x%x)(%x%x)(%x%x)")
+er, eg, eb = tonumber(er, 16), tonumber(eg, 16), tonumber(eb, 16)
+check(eb > er and er > eg, "a quality color keeps its hue (purple stays purple)")
+eq(UIx:ForPaper("|cff3a2a17dark ink|r"), "|cff3a2a17dark ink|r", "a color already readable is left alone")
+eq(UIx:ForPaper("plain"), "plain", "uncolored text is unchanged")
+-- And a card's output goes through it.
+local tl = O.Window:Open("travel", "places")
+local tcard = tl.cards["tr.lookup"]
+tl:ShowResult(tcard, { status = "ok", cmd = "lookup tele storm", lines = { "|cffffffff|Htele:1|h[Stormwind]|h|r" } })
+check(not tcard.out:GetText():find("|cffffffff", 1, true), "a card's output has no white left in it")
+
 ------------------------------------------------------------------ the GM bar moves by any part of it
 local bar = OverseerBar
 check(bar and bar:IsShown(), "the GM bar is shown by default")
