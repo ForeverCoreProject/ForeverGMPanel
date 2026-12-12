@@ -1,6 +1,7 @@
 ----------------------------------------------------------------------
 -- Overseer - Search: type what you want to do ("ban", "fly", "teleport", "reload loot") and the matching
--- actions appear as cards you can run right here. Each card says which room it lives in.
+-- actions appear as cards you can run right here. Each card says which room it lives in. Favorites whose
+-- name or id match show above the cards as buttons that open them.
 ----------------------------------------------------------------------
 local O = Overseer
 local UI = O.UI
@@ -15,11 +16,48 @@ UI:Screen("search", { Build = function(parent)
     s.count = UI:Text(s, 11, "caption", C.label)
     s.count:SetPoint("TOPLEFT", s.box, "BOTTOMLEFT", 2, -6)
 
+    -- Matching favorites, one row of buttons.
+    local MAX_FAVS = 6
+    s.favs, s.favRow = {}, CreateFrame("Frame", nil, s)
+    s.favRow:SetPoint("TOPLEFT", 0, -(UI.FIELD + 24))
+    s.favRow:SetPoint("RIGHT", s, "RIGHT", -8, 0)
+    s.favRow:SetHeight(UI.FIELD)
+
     s.list = UI:ActionList(s, {})
-    s.list:SetPoint("TOPLEFT", 0, -(UI.FIELD + 26))
     s.list:SetPoint("BOTTOMRIGHT", 0, 0)
 
+    function s:ShowFavorites(t)
+        local found = O.Favorites:Search(t)
+        local x = 0
+        for i = 1, math.max(#found, #self.favs) do
+            local it = i <= MAX_FAVS and found[i]
+            local b = self.favs[i]
+            if it then
+                if not b then
+                    b = UI:Button(self.favRow, "", 120, "darkpill", function(btn) UI:OpenFavorite(btn.kind, btn.rec) end)
+                    self.favs[i] = b
+                end
+                b.kind, b.rec = it.kind, it.rec
+                b:SetLabel(O.Favorites.LABEL[it.kind] .. ": " .. it.rec.name)
+                UI:FitButton(b, 80)
+                b:ClearAllPoints()
+                b:SetPoint("LEFT", self.favRow, "LEFT", x, 0)
+                x = x + b:GetWidth() + 4
+                b:Show()
+            elseif b then
+                b:Hide()
+            end
+        end
+        local shown = #found > 0
+        self.favRow:SetShown(shown)
+        self.list:ClearAllPoints()
+        self.list:SetPoint("TOPLEFT", 0, -(UI.FIELD + 26 + (shown and UI.FIELD + 6 or 0)))
+        self.list:SetPoint("BOTTOMRIGHT", 0, 0)
+        return found
+    end
+
     function s:Update(t)
+        self:ShowFavorites(t)
         local found = O.Catalog:Search(t)
         local n = #found
         if (t or "") == "" then

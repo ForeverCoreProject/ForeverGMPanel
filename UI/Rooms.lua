@@ -15,26 +15,31 @@ UI.ROOMS = {
         { id = "me",       label = "My GM state" },
         { id = "tools",    label = "Quick actions" },
         { id = "server",   label = "Server" },
+        { id = "favorites", label = "Favorites", screen = "favorites", title = "Everything you starred" },
     } },
     { id = "players", label = "Players", entries = {
         { id = "card",      label = "Player card", subject = "player" },
         { id = "character", label = "Character",   subject = "player" },
         { id = "find",      label = "Find players" },
         { id = "deleted",   label = "Deleted and dumps" },
+        { id = "favorites", label = "Favorite players", screen = "favorites", kinds = { "player" }, title = "Favorite players" },
     } },
     { id = "items", label = "Items", entries = {
         { id = "gift", label = "Gift an item", screen = "gift" },
         { id = "mail", label = "Mail" , subject = "player" },
         { id = "more", label = "More" },
         { id = "find", label = "Find" },
+        { id = "favorites", label = "Favorite items", screen = "favorites", kinds = { "item" }, title = "Favorite items" },
     } },
     { id = "travel", label = "Travel", entries = {
         { id = "go",     label = "Go somewhere" },
         { id = "places", label = "Places" },
+        { id = "favorites", label = "Favorite places", screen = "favorites", kinds = { "place" }, title = "Favorite places" },
     } },
     { id = "builder", label = "Builder", entries = {
         { id = "npc",    label = "Creatures" },
         { id = "object", label = "Objects" },
+        { id = "favorites", label = "Favorites", screen = "favorites", kinds = { "creature", "object" }, title = "Favorite creatures and objects" },
     } },
     { id = "moderation", label = "Moderation", entries = {
         { id = "discipline", label = "Discipline", subject = "player" },

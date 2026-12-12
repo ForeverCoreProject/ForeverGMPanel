@@ -362,6 +362,89 @@ check(W.popup and W.popup:find("playerbot wipefleet confirm", 1, true), "wiping 
 W.advance(0.3)
 check(not sentSince(sends, "wipefleet"), "the fleet is not wiped before Yes")
 
+------------------------------------------------------------------ favorites
+local FV = O.Favorites
+check(FV:Add("player", { id = "Jaina", name = "Jaina" }) ~= nil, "a player can be starred")
+check(FV:Has("player", "jaina"), "a starred player is found without regard to case")
+FV:Add("player", { id = "JAINA" })
+eq(#FV:List("player"), 1, "starring the same player twice keeps one")
+check(FV:Add("item", { id = "19019", name = "Thunderfury" }) ~= nil and FV:Has("item", 19019), "an item is kept by its entry number")
+eq(FV:Add("item", { id = "Thunderfury" }), nil, "an item needs its entry, not a name")
+eq(FV:Add("creature", { id = 68 }).name, "Creature 68", "a nameless entry gets a name")
+eq(FV:Toggle("creature", { id = 68 }), false, "toggling a starred creature unstars it")
+eq(#FV:Search("thunder"), 1, "search finds a favorite by name")
+eq(#FV:Search("19019"), 1, "and by id")
+eq(#FV:Search("thunder jaina"), 0, "search needs every word")
+check(O.db.favorites.item[1].id == 19019, "favorites are saved in OverseerDB")
+-- The old place list is folded in; `tele add` and `tele del` that worked star and unstar a place.
+O.db.favorites.tele = { "GMIsland", { name = "Old Ironforge" } }
+FV:Migrate()
+check(FV:Has("place", "GMIsland") and FV:Has("place", "Old Ironforge") and O.db.favorites.tele == nil, "the old place list is folded into places")
+O:Fire("REQUEST_DONE", { cmd = "tele add Stormwind Gate", status = "ok" })
+check(FV:Has("place", "Stormwind Gate"), "a place saved with tele add is starred")
+O:Fire("REQUEST_DONE", { cmd = "tele add Broken Place", status = "fail" })
+check(not FV:Has("place", "Broken Place"), "a failed tele add stars nothing")
+O:Fire("REQUEST_DONE", { cmd = "tele del Stormwind Gate", status = "ok" })
+check(not FV:Has("place", "Stormwind Gate"), "tele del unstars it")
+
+-- Every room that deals in a kind has its favorites; the Desk has them all.
+for _, where in ipairs({ { "players", "player" }, { "items", "item" }, { "builder", "creature" }, { "builder", "object" },
+                         { "travel", "place" } }) do
+    local e = O.UI:Entry(where[1], "favorites")
+    local has = false
+    for _, k in ipairs(e and e.id == "favorites" and e.kinds or {}) do if k == where[2] then has = true end end
+    check(has, where[1] .. " has favorite " .. where[2] .. "s")
+end
+local favScreen = O.Window:Open("desk", "favorites")
+local shownRows = 0
+for _, r in ipairs(favScreen.rows) do if r:IsShown() then shownRows = shownRows + 1 end end
+eq(shownRows, #FV:List("player") + #FV:List("item") + #FV:List("creature") + #FV:List("object") + #FV:List("place"),
+   "the Desk lists every favorite")
+local placeScreen = O.Window:Open("travel", "favorites")
+placeScreen.add:SetText("Goldshire")
+placeScreen:AddTyped()
+check(FV:Has("place", "Goldshire"), "a place can be starred by typing its name")
+local itemScreen = O.Window:Open("items", "favorites")
+itemScreen.add:SetText("abc")
+itemScreen:AddTyped()
+check(itemScreen.info:GetText():find("entry"), "an item favorite needs a number")
+-- Opening a favorite does the thing it is for.
+local function favRow(screen, kind, id)
+    for _, r in ipairs(screen.rows) do if r:IsShown() and r.fkind == kind and tostring(r.rec.id) == tostring(id) then return r end end
+end
+placeScreen = O.Window:Open("travel", "favorites")
+sends = #W.sent
+favRow(placeScreen, "place", "Goldshire").open:GetScript("OnClick")()
+W.advance(0.5)
+check(sentSince(sends, "tele Goldshire"), "a favorite place's button teleports there")
+local plScreen = O.Window:Open("players", "favorites")
+favRow(plScreen, "player", "Jaina").open:GetScript("OnClick")()
+eq(O.Window:Open("players", "card").who:GetText(), "Jaina", "a favorite player opens their card")
+FV:Add("item", { id = 2589, name = "Linen Cloth" })
+itemScreen = O.Window:Open("items", "favorites")
+favRow(itemScreen, "item", 2589).open:GetScript("OnClick")()
+local giftNow = O.Window:Open("items", "gift")
+check(giftNow.selected and giftNow.selected.id == 2589, "a favorite item opens the gift screen on it")
+favRow(itemScreen, "item", 19019).remove:GetScript("OnClick")()
+check(not FV:Has("item", 19019), "Remove unstars it")
+-- The star on the gift screen and on the player bar.
+giftNow:Select({ id = 19019, name = "Thunderfury" })
+giftNow.star:GetScript("OnClick")(giftNow.star)
+check(FV:Has("item", 19019) and giftNow.star.selected, "the gift screen stars its item")
+local card2 = O.Window:Open("players", "card")
+card2:SetSubject("Jaina")
+check(card2.star.selected, "the player bar's star is on for a starred name")
+card2:SetSubject("Thrall")
+check(not card2.star.selected, "and off for a new one")
+card2.star:GetScript("OnClick")(card2.star)
+check(FV:Has("player", "Thrall") and card2.star.selected, "the player bar stars the name typed")
+-- Search shows matching favorites as buttons that open them.
+local search = O.Window:Open("search", "search")
+search:Update("thrall")
+check(search.favs[1] and search.favs[1]:IsShown() and search.favs[1].rec.id == "Thrall", "search shows a matching favorite")
+search:Update("zzzz")
+check(not search.favRow:IsShown(), "and hides the row when none match")
+
 ------------------------------------------------------------------ tickets
 local TK = O.Tickets
 -- The exact strings ForeverCore's world database holds (trinity_string 2017-2025), colors and all.

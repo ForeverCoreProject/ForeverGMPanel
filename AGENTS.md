@@ -33,10 +33,11 @@ Load order is `Overseer.toc`. The global table is `Overseer` (`local O = Oversee
   marks, polling. The ticket strings are ForeverCore's `trinity_string` 2003-2028 (world database); its header
   quotes them.
 - `Core/State.lua`: the GM toggles as last set (the server has no "tell me my toggles" command).
+- `Core/Favorites.lua`: starred players, items, creatures, objects and places (`OverseerDB.favorites[kind]`).
 - `Core/Log.lua`: the command log. `Core/Boot.lua`: runs every module's `Init` at `ADDON_LOADED`.
 - `UI/Widgets.lua`: the widget kit. `UI/Rooms.lua`: rooms and entries. `UI/ActionList.lua`: catalog actions drawn
   as cards. `UI/Window.lua`, `UI/Bar.lua`, `UI/Minimap.lua`.
-- `Screens/*.lua`: custom screens (Desk, Tickets, Console, Gift, Search, Settings), registered with `UI:Screen`.
+- `Screens/*.lua`: custom screens (Desk, Tickets, Console, Gift, Favorites, Search, Settings), registered with `UI:Screen`.
 - `tests/wow.lua`: the stubbed client. `tests/run.lua`: the tests.
 - `Data/*.lua`: **generated** by `tools/gendata.py` (with `tools/db2.py`, a WDC5 reader) from the world database
   (read-only SELECTs) and the client's DB2 files; never edit by hand, run `make data`. Class trainer spells, skills,

@@ -169,8 +169,13 @@ function UI:ActionList(parent, opts)
         tgt:SetPoint("LEFT", list.who, "RIGHT", 8, 0)
         local me = UI:Button(bar, "Me", 50, "dark", function() list.who:SetText(UnitName("player")); list:PreviewAll() end)
         me:SetPoint("LEFT", tgt, "RIGHT", 6, 0)
+        list.star = UI:StarButton(bar, "player", function()
+            local name = O.Favorites.Id("player", list.who:GetText())
+            return name and { id = name, name = name } or nil
+        end)
+        list.star:SetPoint("LEFT", me, "RIGHT", 6, 0)
         local hint = UI:Text(bar, 11, "caption", C.label)
-        hint:SetPoint("LEFT", me, "RIGHT", 12, 0)
+        hint:SetPoint("LEFT", list.star, "RIGHT", 12, 0)
         hint:SetPoint("RIGHT", -UI.PAD, 0)
         hint:SetText("Every action below uses this player.")
         list.subjectBar = bar
@@ -226,6 +231,7 @@ function UI:ActionList(parent, opts)
     end
 
     function list:PreviewAll()
+        if self.star then self.star:Refresh() end
         for _, card in pairs(self.cards) do if card:IsShown() then self:Preview(card) end end
     end
 

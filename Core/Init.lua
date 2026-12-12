@@ -71,7 +71,7 @@ O.DEFAULTS = {
     minimap  = { angle = 200, hide = false },
     log      = {},                      -- the command log, newest last
     rooms    = {},                      -- the entry each room was last left on
-    favorites = { tele = {} },
+    favorites = { player = {}, item = {}, creature = {}, object = {}, place = {} },   -- Core/Favorites.lua
     settings = {
         confirmDanger = true,           -- ask before a destructive action
         logMax        = 300,            -- command log entries kept

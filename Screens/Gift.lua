@@ -158,9 +158,15 @@ UI:Screen("gift", { Build = function(parent)
     right:SetPoint("BOTTOMRIGHT", 0, 0)
     s.right = right
 
+    s.star = UI:StarButton(right, "item", function()
+        local item = s.selected
+        if not item or item.set then return nil end
+        return { id = item.id, name = Items.Info(item.id).name or item.name }
+    end)
+    s.star:SetPoint("TOPRIGHT", -10, -8)
     s.pTitle = UI:Text(right, 15, "sectionTitle", C.gold)
     s.pTitle:SetPoint("TOPLEFT", 12, -12)
-    s.pTitle:SetPoint("RIGHT", -12, 0)
+    s.pTitle:SetPoint("RIGHT", s.star, "LEFT", -8, 0)
     s.pTitle:SetText("Choose an item")
 
     -- Your character wearing it.
@@ -341,6 +347,7 @@ UI:Screen("gift", { Build = function(parent)
             self.pTitle:SetText("Choose an item")
         end
         for _, r in ipairs(self.rows) do if r:IsShown() and r.item then self:PaintRow(r) end end
+        self.star:Refresh()
         self:ShowItemPreview()
         self:Layout()
         self:Preview()
@@ -364,7 +371,13 @@ UI:Screen("gift", { Build = function(parent)
         end, { source = "gift", label = label })
     end
 
-    function s:OnOpen()
+    -- Opened with an item (a favorite): that item, selected.
+    function s:OnOpen(_, item)
+        if item and item.id then
+            self.opened = true
+            self:Select({ id = tonumber(item.id), name = item.name })
+            self:Layout()
+        end
         if not self.opened then
             self.opened = true
             self:ShowRecent()

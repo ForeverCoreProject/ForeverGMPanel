@@ -23,6 +23,10 @@ shows the exact `.command` it sends, so you also learn the commands as you go.
 | **Bots** | PlayerbotV2: fleet reports (status, count, list, health, activity, levels, maps, stuck, population), world bot population, log in / out, summon and level the fleet, delete a bot or wipe the fleet |
 | **Console** | Every command run, with its full output, and a box to run any command at all |
 
+**Favorites**: star players (on the player bar), items (on the gift screen), creatures and objects (in the
+Builder) and places (saving one with `.tele add` stars it). Each room lists its own, the Desk lists them all, and
+search finds them.
+
 Plus a **search** over all actions (Ctrl-F or the magnifier), a small **GM bar** for use while playing, and a
 minimap button.
 
