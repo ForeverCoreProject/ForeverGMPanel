@@ -12,7 +12,7 @@ shows the exact `.command` it sends, so you also learn the commands as you go.
 
 | Room | What it's for |
 |---|---|
-| **Desk** | Connection status, quick toggles (GM, visible, fly, god, whispers, cooldowns), shortcuts, recent commands |
+| **Desk** | Connection status, quick toggles (GM, visible, fly, god, whispers, cooldowns), shortcuts, recent commands, and **Tickets**: bug, complaint and suggestion tickets with unread marks, sorting, assign, comment, close and the player's card, kept current as any GM changes them |
 | **Players** | The player card: one name at the top, then go to, summon, revive, freeze, info, level, money, rename, resets, and finding alts by account, IP or email |
 | **Items** | **Gift an item**: search any item or item set, preview it (tooltip and your character wearing it), then give it to anyone, straight into their bags or by mail |
 | **Travel** | Teleport yourself, a player or a group; coordinates; find and save places |

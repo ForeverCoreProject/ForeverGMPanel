@@ -10,6 +10,10 @@ end
 local function eq(a, b, what) check(a == b, what .. " (got " .. tostring(a) .. ", want " .. tostring(b) .. ")") end
 
 W.load(root)
+local function sentSince(n, text)
+    for i = n + 1, #W.sent do if W.sent[i].text:find(text, 1, true) then return true end end
+    return false
+end
 local O = Overseer
 W.fire("ADDON_LOADED", "Overseer")
 check(O.started, "boot ran")
@@ -202,8 +206,8 @@ gift:Preview()
 eq(gift.cmd:GetText(), ".additem to Thrall 19019 3", "the gift command is previewed")
 local sends = #W.sent
 gift:Gift()
-W.advance(0.3)
-check(#W.sent > sends and W.sent[#W.sent].text:find("additem to Thrall 19019 3", 1, true), "Gift sends the command")
+W.advance(3)   -- behind any ticket refreshes still in the rate-limited outbox
+check(sentSince(sends, "additem to Thrall 19019 3"), "Gift sends the command")
 eq(O.Items:Recent()[1].id, 19019, "a gifted item is remembered")
 
 -- A destructive action card asks first and runs only on Yes.
@@ -217,7 +221,151 @@ W.popup = nil
 list:Run(card)
 check(W.popup and W.popup:find("ban character Arthas 1d botting", 1, true), "a ban asks, naming the command")
 W.advance(0.3)
-eq(#W.sent, sends, "nothing is sent before Yes")
+check(not sentSince(sends, "ban character"), "nothing is sent before Yes")
+
+------------------------------------------------------------------ tickets
+local TK = O.Tickets
+-- The exact strings ForeverCore's world database holds (trinity_string 2017-2025), colors and all.
+local function listLine(id, who, age, assigned)
+    return "|cffaaffaaTicket|r:|cffaaccff " .. id .. ".|r |cff00ff00Created by|r:|cff00ccff " .. who .. "|r " ..
+        "|cff00ff00Created|r:|cff00ccff " .. age .. " ago|r " ..
+        (assigned and ("|cff00ff00Assigned to|r:|cff00ccff " .. assigned .. "|r ") or "")
+end
+local l = TK.ParseListLine(listLine(5, "Thrall", "3m 12s", "Jaina"))
+eq(l and l.id, 5, "a ticket line's id")
+eq(l and l.player, "Thrall", "a ticket line's player")
+eq(l and l.age, "3m 12s", "a ticket line's age")
+eq(l and l.ageSeconds, 192, "its age in seconds")
+eq(l and l.assigned, "Jaina", "who it's assigned to")
+eq(TK.ParseListLine(listLine(6, "Garrosh", "1d 2h")).assigned, nil, "an unassigned ticket")
+eq(TK.ParseListLine("Showing list of open tickets."), nil, "the list's heading is not a ticket")
+local closeLine = "|cffaaffaaTicket|r:|cffaaccff 5.|r |cff00ff00Created by|r:|cff00ccff Thrall|r |cff00ff00Closed by|r:|cff00ccff Jaina|r "
+eq(TK.ParseListLine(closeLine), nil, "a broadcast is not a list line")
+local b = TK.ParseBroadcast(closeLine)
+eq(b and b.what, "closed", "a close broadcast")
+eq(b and b.by, "Jaina", "who closed it")
+eq(TK.ParseBroadcast(listLine(5, "Thrall", "3m", "Jaina")), nil, "a list line is not a broadcast, even with Assigned to")
+eq(TK.ParseBroadcast("|cffaaffaaTicket|r:|cffaaccff 5.|r |cff00ff00Created by|r:|cff00ccff Thrall|r |cff00ff00Assigned to|r:|cff00ccff Jaina|r ").what,
+   "assigned", "an assign broadcast")
+eq(TK.ParseBroadcast("|cffaaffaaTicket|r:|cffaaccff 5.|r |cff00ff00Created by|r:|cff00ccff Thrall|r |cff00ff00Assigned to|r:|cff00ccff Jaina|r |cff00ccffJaina|r |cff00ff00Added comment|r: [on it]|r").what,
+   "comment", "a comment broadcast")
+eq(TK.ParseBroadcast("You are at Stormwind"), nil, "an unrelated system message")
+-- A message with a newline arrives as two lines (the server splits on \n).
+local msg, comment = TK.ParseView({
+    listLine(5, "Thrall", "3m", "Jaina") .. "|cff00ff00Ticket Message|r: [I fell through the world",
+    "near Goldshire [again]]|r |cff00ff00GM Comment|r: [checked the logs]|r" })
+eq(msg, "I fell through the world\nnear Goldshire [again]", "a two-line message, brackets inside kept")
+eq(comment, "checked the logs", "the GM comment")
+msg, comment = TK.ParseView({ listLine(7, "Anduin", "10s") .. "|cff00ff00Ticket Message|r: [help]|r " })
+eq(msg, "help", "a message with no comment")
+eq(comment, nil, "and no comment")
+eq(TK.Command({ kind = "bug", id = 5 }, "close"), "ticket bug close 5", "close command")
+eq(TK.Command({ kind = "complaint", id = 2 }, "assign", "Jaina"), "ticket complaint assign 2 Jaina", "assign command")
+eq(TK.Command({ kind = "suggestion", id = 9 }, "comment", "line one\nline two"), "ticket suggestion comment 9 line one line two",
+   "a comment is one line")
+check(select(2, TK.Command({ kind = "bug", id = 5 }, "assign", "")) ~= nil, "assign needs a name")
+check(select(2, TK.Command({ kind = "bug", id = 5 }, "comment", "  ")) ~= nil, "a comment needs text")
+
+-- A refresh asks for all three lists and reads what comes back.
+T:SetMode("addon", "WHISPER")
+local function answer(match, lines, op)
+    for i = #W.sent, 1, -1 do
+        local m = W.sent[i]
+        if m.text:find(match, 1, true) and not m.answered then
+            m.answered = true
+            local e = m.text:sub(2, 5)
+            for _, ln in ipairs(lines) do W.reply("m" .. e .. ln) end
+            W.reply((op or "o") .. e)
+            return true
+        end
+    end
+    return false
+end
+W.advance(3)   -- drain anything queued
+local refreshed = false
+TK:Refresh(function() refreshed = true end)
+W.advance(1)
+check(answer("ticket bug list", { "Showing list of open tickets.", listLine(5, "Thrall", "3m 12s", "Jaina"), listLine(6, "Garrosh", "1d 2h") }), "the bug list was asked for")
+check(answer("ticket complaint list", { "Showing list of open tickets.", listLine(2, "Sylvanas", "40s") }), "the complaint list was asked for")
+check(answer("ticket suggestion list", {}, "f"), "the suggestion list was asked for")
+check(refreshed, "the refresh finished when all three answered")
+local n, unread = TK:Count()
+eq(n, 3, "three open tickets")
+eq(unread, 3, "all unread at first")
+check(TK.denied.suggestion, "a refused list is remembered as no permission")
+local sorted = TK:Sorted({ sort = "age" })
+eq(sorted[1].player, "Garrosh", "oldest first by default")
+eq(TK:Sorted({ sort = "player" })[1].player, "Garrosh", "by player")
+eq(TK:Sorted({ sort = "id", desc = true })[1].id, 6, "by id, reversed")
+eq(#TK:Sorted({ kind = "complaint" }), 1, "one type only")
+eq(#TK:Sorted({ hideOthers = true }), 2, "hiding tickets other GMs have")
+local garrosh = TK.list["bug:6"]
+TK:MarkRead(garrosh)
+check(TK:IsRead(garrosh), "a ticket can be marked read")
+eq(select(2, TK:Count()), 2, "unread count drops")
+
+-- Viewing keeps the message across a refresh; a refresh that drops a ticket drops its read mark.
+TK:View(garrosh)
+W.advance(1)
+answer("ticket bug view 6", { listLine(6, "Garrosh", "1d 2h") .. "|cff00ff00Ticket Message|r: [stuck in a wall]|r " })
+eq(TK.list["bug:6"].message, "stuck in a wall", "a view fills the message")
+TK:Refresh()
+W.advance(1)
+answer("ticket bug list", { listLine(6, "Garrosh", "1d 3h") })
+answer("ticket complaint list", {})
+answer("ticket suggestion list", {})
+eq(TK.list["bug:6"].message, "stuck in a wall", "the message survives a refresh")
+check(TK:IsRead(TK.list["bug:6"]), "and so does the read mark")
+eq(TK.list["bug:5"], nil, "a ticket gone from the list is gone")
+
+-- An action whose request comes back with a line failed; a clean ok succeeded.
+local okv, errv
+TK:Act(TK.list["bug:6"], "assign", "Gamemaster", function(ok, err) okv, errv = ok, err end)
+W.advance(1)
+answer("ticket bug assign 6 Gamemaster", { "Ticket 6 is already assigned to someone else." })
+eq(okv, false, "an error line means it failed")
+eq(errv, "Ticket 6 is already assigned to someone else.", "and says why")
+TK:Act(TK.list["bug:6"], "close", nil, function(ok) okv = ok end)
+W.advance(1)
+answer("ticket bug close 6", {})
+eq(okv, true, "a clean ok means it worked")
+
+-- Any GM's change, seen as a broadcast, refreshes the lists; a list line seen in chat does not.
+W.advance(3)
+-- Answer the refreshes the actions above started, so none is still in flight.
+for _ = 1, 4 do
+    for _, kind in ipairs(TK.TYPES) do answer("ticket " .. kind .. " list", {}) end
+end
+check(not TK.refreshing, "no refresh is left in flight")
+local before = #W.sent
+W.fire("CHAT_MSG_SYSTEM", listLine(9, "Varian", "5s"))
+W.advance(1.5)
+check(not sentSince(before, "ticket bug list"), "a list line in chat does not trigger a refresh (no loop over chat)")
+W.fire("CHAT_MSG_SYSTEM", closeLine)
+W.fire("CHAT_MSG_SYSTEM", closeLine)
+W.advance(1.5)
+local lists = 0
+for i = before + 1, #W.sent do if W.sent[i].text:find("ticket bug list", 1, true) then lists = lists + 1 end end
+eq(lists, 1, "a burst of broadcasts refreshes once")
+
+-- The screen: open a ticket, it is read, its message is asked for; assign to me sends the command.
+answer("ticket complaint list", {}); answer("ticket suggestion list", {})
+answer("ticket bug list", { listLine(11, "Malfurion", "2m") })
+W.advance(1)
+local ts = O.Window:Open("desk", "tickets")
+W.advance(1)
+answer("ticket bug list", { listLine(11, "Malfurion", "2m") }); answer("ticket complaint list", {}); answer("ticket suggestion list", {})
+local t11 = TK.list["bug:11"]
+check(t11 ~= nil, "the screen shows the refreshed list")
+ts:Open(t11)
+check(TK:IsRead(t11), "opening a ticket marks it read")
+W.advance(1)
+check(answer("ticket bug view 11", { listLine(11, "Malfurion", "2m") .. "|cff00ff00Ticket Message|r: [lost my pet]|r " }), "opening asks for its message")
+eq(ts.message:GetText(), "lost my pet", "the message is shown")
+before = #W.sent
+ts:Do("assign", UnitName("player"))
+W.advance(1)
+check(sentSince(before, "ticket bug assign 11 Gamemaster"), "Assign to me sends the command")
 
 ------------------------------------------------------------------ the GM bar moves by any part of it
 local bar = OverseerBar

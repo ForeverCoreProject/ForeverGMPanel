@@ -15,6 +15,7 @@ Core\Transport.lua
 Core\Log.lua
 Core\Catalog.lua
 Core\Items.lua
+Core\Tickets.lua
 Core\State.lua
 
 # Widgets and the window
@@ -27,6 +28,7 @@ UI\Minimap.lua
 
 # Screens
 Screens\Desk.lua
+Screens\Tickets.lua
 Screens\Console.lua
 Screens\Gift.lua
 Screens\Search.lua

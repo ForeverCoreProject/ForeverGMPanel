@@ -219,10 +219,12 @@ end
 ----------------------------------------------------------------------
 function T:SetMode(mode, channel)
     self.mode, self.channel = mode, channel
-    O:Fire("TRANSPORT_CHANGED", mode, channel)
+    -- What the GM asked for while connecting goes out first, before anything a listener starts (a
+    -- background refresh) on hearing about the connection.
     local list = waiting
     waiting = {}
     for _, req in ipairs(list) do dispatch(req) end
+    O:Fire("TRANSPORT_CHANGED", mode, channel)
 end
 
 local function candidates()

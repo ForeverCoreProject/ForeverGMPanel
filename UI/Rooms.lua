@@ -10,6 +10,8 @@ local UI = O.UI
 UI.ROOMS = {
     { id = "desk", label = "Desk", entries = {
         { id = "overview", label = "Overview",     screen = "desk" },
+        { id = "tickets",  label = "Tickets",      screen = "tickets",
+          badge = function() local n, unread = O.Tickets:Count(); return n > 0 and (unread > 0 and string.format(" (%d new)", unread) or string.format(" (%d)", n)) or "" end },
         { id = "me",       label = "My GM state" },
         { id = "server",   label = "Server" },
     } },

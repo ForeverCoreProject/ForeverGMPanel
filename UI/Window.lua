@@ -280,7 +280,7 @@ function W:Open(roomId, entryId, ...)
         f.sideTitle:SetText(room.label)
         for i, e in ipairs(room.entries) do
             local b = sideButton(i)
-            b:SetLabel(e.label)
+            b:SetLabel(e.label .. (e.badge and e.badge() or ""))
             b:ClearAllPoints()
             b:SetPoint("TOPLEFT", 10, -38 - (i - 1) * (UI.FIELD + 4))
             b:SetSelected(e.id == entry.id)
@@ -325,6 +325,14 @@ function W:Init()
     O:Listen("STATE_CHANGED", paintMeta)
     O:Listen("LOG_CHANGED", function(req) paintFoot(req) end)
     O:Listen("REQUEST_OUTPUT", function(req) paintFoot(req) end)
+    -- Entries with a count (Tickets) repaint their label when it changes.
+    O:Listen("TICKETS_CHANGED", function()
+        if not (f and f:IsShown()) then return end
+        local room = UI:Room(f.room)
+        for i, e in ipairs(room and room.entries or {}) do
+            if e.badge and f.sideButtons[i] then f.sideButtons[i]:SetLabel(e.label .. e.badge()) end
+        end
+    end)
     O:Listen("SETTINGS_CHANGED", function(key, value)
         if key == "scale" and f then f:SetScale(value or 1) end
     end)

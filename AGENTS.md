@@ -28,11 +28,14 @@ Load order is `Overseer.toc`. The global table is `Overseer` (`local O = Oversee
   fallback. Read its header before touching it.
 - `Core/Catalog.lua`: **every action as data.** A new action is usually a new table row, not new UI code.
 - `Core/Items.lua`: item and item-set lookup (parsing the server's lines) and the gift commands.
+- `Core/Tickets.lua`: bug, complaint and suggestion tickets: parsing the list, view and the GM broadcasts, read
+  marks, polling. The ticket strings are ForeverCore's `trinity_string` 2003-2028 (world database); its header
+  quotes them.
 - `Core/State.lua`: the GM toggles as last set (the server has no "tell me my toggles" command).
 - `Core/Log.lua`: the command log. `Core/Boot.lua`: runs every module's `Init` at `ADDON_LOADED`.
 - `UI/Widgets.lua`: the widget kit. `UI/Rooms.lua`: rooms and entries. `UI/ActionList.lua`: catalog actions drawn
   as cards. `UI/Window.lua`, `UI/Bar.lua`, `UI/Minimap.lua`.
-- `Screens/*.lua`: custom screens (Desk, Console, Gift, Search, Settings), registered with `UI:Screen`.
+- `Screens/*.lua`: custom screens (Desk, Tickets, Console, Gift, Search, Settings), registered with `UI:Screen`.
 - `tests/wow.lua`: the stubbed client. `tests/run.lua`: the tests.
 
 ## Conventions

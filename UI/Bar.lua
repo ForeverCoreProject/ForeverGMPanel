@@ -109,6 +109,13 @@ local function build()
     local gift = UI:Button(f, "Gift", 42, "darkpill", function() O.Window:Open("items", "gift") end)
     gift:SetHeight(22)
     add(gift)
+    f.tickets = UI:Button(f, "Tickets", 78, "darkpill", function() O.Window:Open("desk", "tickets") end)
+    f.tickets:SetHeight(22)
+    UI:Tooltip(f.tickets, "Tickets", function()
+        local n, unread, mine = O.Tickets:Count()
+        return { string.format("%d open, %d unread, %d assigned to you", n, unread, mine) }
+    end)
+    add(f.tickets)
     f:SetWidth(x + 6)
 
     local p = O.db.bar
@@ -122,6 +129,9 @@ end
 
 function Bar:Paint()
     if not f then return end
+    local n, unread = O.Tickets:Count()
+    f.tickets:SetLabel(n > 0 and string.format("Tickets %d", n) or "Tickets")
+    f.tickets:SetSelected(unread > 0)
     for _, b in ipairs(f.toggles) do
         local v = O.State:Get(O.State.TOGGLES[b.actionId])
         b:SetSelected(v == true)
@@ -144,5 +154,6 @@ function Bar:Toggle() self:SetShown(not (f and f:IsShown())) end
 
 function Bar:Init()
     O:Listen("STATE_CHANGED", function() Bar:Paint() end)
+    O:Listen("TICKETS_CHANGED", function() Bar:Paint() end)
     if O.db.bar.shown then self:SetShown(true) end
 end

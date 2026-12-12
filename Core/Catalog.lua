@@ -179,6 +179,8 @@ Catalog.actions = {
     ------------------------------------------------------------------ Server
     { id = "sv.setmotd",  room = "server", entry = "control", label = "Set message of the day", cmd = "server set motd {text}",
       fields = { { key = "text", label = "Message", type = "text" } } },
+    { id = "sv.tickets",  room = "server", entry = "control", label = "Turn the ticket system on or off", cmd = "ticket togglesystem",
+      desc = "Switches whether players can open tickets. Run it again to switch back.", tags = "tickets support" },
     { id = "sv.saveall",  room = "server", entry = "control", label = "Save all players", cmd = "saveall" },
     { id = "sv.restart",  room = "server", entry = "control", label = "Restart server", cmd = "server restart {seconds} {reason}", danger = true,
       fields = { { key = "seconds", label = "In seconds", type = "number", default = "300" }, { key = "reason", label = "Reason", type = "text", optional = true } } },

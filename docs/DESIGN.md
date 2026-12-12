@@ -144,10 +144,17 @@ machine-readable lines over the same channel.
 - Headless tests: 663 checks, mutation-tested (a broken reply matcher, a reordered ban template and a swapped gift
   argument each fail the suite).
 
+- **Tickets** (Desk): ForeverCore's three types (bug, complaint, suggestion) in one list or by type; unread marks
+  that persist; sort by id, player, age or assignee; hide tickets other GMs hold; the message and GM comment;
+  assign to me or another GM, unassign, comment, close; the player's card, go to, summon, whisper. Every GM's
+  change arrives as a system broadcast and refreshes the list; new tickets are polled every minute over the addon
+  channel only. Counts on the Desk entry and the GM bar. Not yet: "who else is reading" (needs GM-to-GM messages,
+  so the server bridge), online/offline (the modern ticket commands don't say), deleting closed tickets.
+
 ## Next
 
 1. In-game check on the Forever client: the look, the model preview, and which probe channel answers.
-2. GMGenie parity part 1: tickets on the Desk (read marking, sort, assign, comments), whisper / mail / discipline
-   macros, right-click player names in chat and unit menus.
+2. GMGenie parity part 1, the rest: whisper / mail / discipline macros, right-click player names in chat and unit
+   menus.
 3. Builder part 2: step move / turn, spawn at offset, clickable creature / object links, patterns.
 4. The ForeverCore `.overseer` commands for structured data (above).

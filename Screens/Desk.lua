@@ -15,6 +15,7 @@ local TOGGLES = {
 }
 
 local SHORTCUTS = {
+    { label = "Tickets",        room = "desk",       entry = "tickets" },
     { label = "Gift an item",   room = "items",      entry = "gift" },
     { label = "Player card",    room = "players",    entry = "card" },
     { label = "Teleport",       room = "travel",     entry = "go" },
