@@ -12,6 +12,7 @@
 --   danger   destructive: asks first (settings.confirmDanger), drawn in red
 --   target   "player", "creature" or "object": works on what you have targeted; said on the card
 --   tags     extra words the search matches
+--   picker   on a field: "spell", "skill" or "profession" adds a Pick... button with a list (Core/Picks.lua)
 -- Commands and argument orders are checked against ForeverCore's src/server/scripts/Commands/cs_*.cpp.
 ----------------------------------------------------------------------
 local O = Overseer
@@ -103,23 +104,23 @@ Catalog.actions = {
     { id = "pl.rspells",  room = "players", entry = "character", label = "Reset spells", cmd = "reset spells {name}", fields = { P_OPT }, danger = true },
     { id = "pl.rstats",   room = "players", entry = "character", label = "Reset stats", cmd = "reset stats {name}", fields = { P_OPT }, danger = true },
     { id = "pl.learn",    room = "players", entry = "character", label = "Teach spell", cmd = "learn {spell}", target = "player",
-      fields = { { key = "spell", label = "Spell id or link", type = "text" } } },
+      fields = { { key = "spell", label = "Spell id or link", type = "text", picker = "spell" } } },
     { id = "pl.unlearn",  room = "players", entry = "character", label = "Unlearn spell", cmd = "unlearn {spell}", target = "player",
-      fields = { { key = "spell", label = "Spell id or link", type = "text" } } },
+      fields = { { key = "spell", label = "Spell id or link", type = "text", picker = "spell" } } },
     { id = "pl.learnlevel", room = "players", entry = "character", label = "Teach class spells for their level", cmd = "learn all mylevel {name}",
       fields = { P_OPT }, desc = "Class, trainer and weapon skills up to the character's level (ForeverCore).", tags = "learn all spells" },
     { id = "pl.learncrafts", room = "players", entry = "character", label = "Teach every profession", cmd = "learn all crafts {name}",
       fields = { P_OPT }, tags = "learn all professions" },
     { id = "pl.learnrecipes", room = "players", entry = "character", label = "Teach every recipe of a profession", cmd = "learn all recipes {profession}",
-      target = "player", fields = { { key = "profession", label = "Profession", type = "text", placeholder = "Enchanting, Tailoring..." } },
+      target = "player", fields = { { key = "profession", label = "Profession", type = "text", placeholder = "Enchanting, Tailoring...", picker = "profession" } },
       desc = "And sets that skill to its maximum.", tags = "learn all crafts" },
     { id = "pl.setskill", room = "players", entry = "character", label = "Set a skill", cmd = "setskill {skill} {level} {max}", target = "player",
-      fields = { { key = "skill", label = "Skill id or link", type = "text" }, { key = "level", label = "Level", type = "number" },
+      fields = { { key = "skill", label = "Skill id or link", type = "text", picker = "skill" }, { key = "level", label = "Level", type = "number" },
                  { key = "max", label = "Maximum", type = "number", optional = true } }, tags = "profession weapon" },
     { id = "pl.unaura",   room = "players", entry = "character", label = "Remove auras from target", cmd = "unaura {spell}", target = "player",
-      fields = { { key = "spell", label = "Spell id, or all", type = "text", default = "all" } }, tags = "buffs debuffs" },
+      fields = { { key = "spell", label = "Spell id, or all", type = "text", default = "all", picker = "spell" } }, tags = "buffs debuffs" },
     { id = "pl.unauraself", room = "players", entry = "character", label = "Remove auras from me", cmd = "unaura self {spell}",
-      fields = { { key = "spell", label = "Spell id, or all", type = "text", default = "all" } }, tags = "buffs debuffs" },
+      fields = { { key = "spell", label = "Spell id, or all", type = "text", default = "all", picker = "spell" } }, tags = "buffs debuffs" },
     { id = "pl.lookupacc", room = "players", entry = "find", label = "Characters on an account", cmd = "lookup player account {account}",
       fields = { { key = "account", label = "Account name", type = "text" } }, tags = "alts" },
     { id = "pl.lookupip", room = "players", entry = "find", label = "Characters from an IP", cmd = "lookup player ip {ip}",

@@ -88,6 +88,11 @@ function GetCursorPosition() return 0, 0 end
 function UnitName(u) if u == "player" then return "Gamemaster" end if u == "target" then return M.target end end
 function UnitExists(u) return u == "target" and M.target ~= nil end
 function UnitIsPlayer(u) return u == "target" and M.target ~= nil end
+-- The classes' ids are ChrClasses ids: you play a mage; any target is a shaman.
+function UnitClass(u)
+    if u == "player" then return "Mage", "MAGE", 8 end
+    if u == "target" and M.target then return "Shaman", "SHAMAN", 7 end
+end
 function IsInGuild() return M.inGuild end
 function IsInRaid() return false end
 function IsInGroup() return false end

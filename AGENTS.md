@@ -35,6 +35,7 @@ Load order is `Overseer.toc`. The global table is `Overseer` (`local O = Oversee
 - `Core/State.lua`: the GM toggles as last set (the server has no "tell me my toggles" command).
 - `Core/Spawns.lua`: creature and object lookup (parsing the server's lines) and an object's model: `gobject info`'s
   DisplayID through `O.Data.objectModels`.
+- `Core/Picks.lua` + `UI/Picker.lua`: the spell, skill and profession pickers a catalog field asks for with `picker =`.
 - `Core/Favorites.lua`: starred players, items, creatures, objects and places (`OverseerDB.favorites[kind]`).
 - `Core/Log.lua`: the command log. `Core/Boot.lua`: runs every module's `Init` at `ADDON_LOADED`.
 - `UI/Widgets.lua`: the widget kit. `UI/Rooms.lua`: rooms and entries. `UI/ActionList.lua`: catalog actions drawn

@@ -22,9 +22,11 @@ Core\Tickets.lua
 Core\State.lua
 Core\Favorites.lua
 Core\Spawns.lua
+Core\Picks.lua
 
 # Widgets and the window
 UI\Widgets.lua
+UI\Picker.lua
 UI\Rooms.lua
 UI\ActionList.lua
 UI\Window.lua

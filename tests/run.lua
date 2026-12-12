@@ -519,6 +519,61 @@ favRow(bfav, "creature", 68).open:GetScript("OnClick")()
 local npcsAgain = O.Window:Open("builder", "creatures")
 check(npcsAgain.selected and npcsAgain.selected.id == 68, "a favorite creature opens Find a creature on it")
 
+------------------------------------------------------------------ pickers: spells, skills, professions
+local PK = O.Picks
+local function ids(rows) local out = {} for _, r in ipairs(rows) do out[r.value] = true end return out end
+check(ids(PK.Rows("spell", "frostbolt", 8))["116"], "the mage spell list has Frostbolt (116)")
+eq(#PK.Rows("spell", "frostbolt", 1), 0, "a warrior's doesn't")
+check(ids(PK.Rows("spell", "116", 8))["116"], "the spell filter takes an id too")
+eq(PK.Rows("skill", "enchanting")[1].value, "333", "the skill picker fills the skill id")
+eq(PK.Rows("profession", "enchanting")[1].value, "Enchanting", "the profession picker fills the name learn all recipes matches")
+eq(#PK.Rows("profession", "herbalism"), 0, "a skill without recipes isn't offered for learn all recipes")
+eq(#PK.Rows("profession", "swords"), 0, "nor is a weapon skill")
+check(ids(PK.Rows("skill", "swords"))["43"], "but setskill can set a weapon skill")
+local savedTarget = W.target
+W.target = nil
+eq(PK.DefaultClass(), 8, "the spell picker starts on your class")
+W.target = "Thrall"
+eq(PK.DefaultClass(), 7, "or your target's when you target a player")
+W.target = savedTarget
+
+-- On a card: Pick... opens the list, a click fills the field and the preview.
+local charList = O.Window:Open("players", "character")
+local function pickBlock(card, key) for _, b in ipairs(card.blocks) do if b.field.key == key then return b end end end
+local learnCard = charList.cards["pl.learn"]
+local lb = pickBlock(learnCard, "spell")
+check(lb and lb.pick, "Teach spell has a Pick button")
+lb.pick:GetScript("OnClick")()
+local picker = OverseerPicker
+check(picker and picker:IsShown() and picker.kind == "spell", "it opens the spell picker")
+picker.class:SetValue(8)
+picker.filter:SetText("frostbolt")
+picker:Refresh()
+local fb
+for _, r in ipairs(picker.rows) do if r:IsShown() and r.item.value == "116" then fb = r end end
+check(fb ~= nil, "Frostbolt is listed for a mage")
+fb:GetScript("OnClick")(fb)
+eq(lb.widget:GetText(), "116", "picking it fills the spell id")
+check(not picker:IsShown(), "and closes the picker")
+charList:SetSubject("Jaina")
+eq(learnCard.preview:GetText(), ".learn 116", "the card previews the picked spell")
+local skillCard = charList.cards["pl.setskill"]
+pickBlock(skillCard, "skill").pick:GetScript("OnClick")()
+eq(picker.kind, "skill", "setskill opens the skill picker")
+check(not picker.class:IsShown(), "which has no class row")
+picker.filter:SetText("enchanting"); picker:Refresh()
+picker.rows[1]:GetScript("OnClick")(picker.rows[1])
+eq(pickBlock(skillCard, "skill").widget:GetText(), "333", "picking Enchanting fills 333")
+local recipeCard = charList.cards["pl.learnrecipes"]
+pickBlock(recipeCard, "profession").pick:GetScript("OnClick")()
+eq(picker.kind, "profession", "learn all recipes opens the profession picker")
+picker.filter:SetText("tailor"); picker:Refresh()
+picker.rows[1]:GetScript("OnClick")(picker.rows[1])
+eq(recipeCard.preview:GetText(), ".learn all recipes Tailoring", "picking Tailoring fills its name")
+for _, id in ipairs({ "pl.unlearn", "pl.unaura", "pl.unauraself" }) do
+    check(pickBlock(charList.cards[id], "spell").pick ~= nil, id .. " has a spell picker")
+end
+
 ------------------------------------------------------------------ tickets
 local TK = O.Tickets
 -- The exact strings ForeverCore's world database holds (trinity_string 2017-2025), colors and all.

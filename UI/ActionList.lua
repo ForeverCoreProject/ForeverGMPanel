@@ -3,6 +3,7 @@
 --
 -- A card: the action's name, a line on what it does and what it works on, its fields, a Run button, the
 -- exact command it will send (so the interface teaches the commands), and the server's answer underneath.
+--   * a field with `picker` has a Pick... button that opens a list (spells, skills, professions)
 --   * an action whose only field is an on/off choice is two buttons that run at once (On, Off)
 --   * a destructive action asks first, naming the command
 --   * on a screen with a subject bar (players), every Player field takes the name typed there
@@ -69,6 +70,18 @@ local function buildCard(list, action)
                     })
                     if f.default then block.widget:SetText(f.default) end
                     block.w = FIELD_W[f.type] or 200
+                    -- A list to choose from instead of typing an id (UI/Picker.lua).
+                    if f.picker then
+                        block.pick = UI:Button(block, "Pick...", 64, "pill", function()
+                            UI:OpenPicker(f.picker, function(value)
+                                block.widget:SetText(value)
+                                list:Preview(card)
+                            end)
+                        end)
+                        block.pick:SetHeight(UI.FIELD - 2)
+                        block.pick:SetPoint("LEFT", block.widget, "RIGHT", 6, 0)
+                        block.w = block.w + 70
+                    end
                 end
                 block.widget:SetPoint("TOPLEFT", 0, -16)
                 block.caption:SetWidth(block.w)

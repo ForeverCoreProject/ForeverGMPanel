@@ -97,19 +97,20 @@ def skills(args):
     groups = {cat: [] for cat, _ in SKILL_GROUPS}
     for rid, v, at in db.rows():
         cat, parent, flags = db.value(rid, v, 6), db.value(rid, v, 9), db.value(rid, v, 11)
+        can_link = db.value(rid, v, 8)                   # CanLink: the lines with recipes (`learn all recipes` needs it)
         name = db.string(at, 0, v)
         # Parent rows only (the client's per-expansion child lines are not separate skills on this server),
         # no test or racial lines, and none flagged unused (Flags 0).
         if cat in groups and parent == 0 and flags != 0 and name and "[DNT]" not in name and "Racial" not in name:
-            groups[cat].append((name, rid))
+            groups[cat].append((name, rid, 1 if can_link else 0))
     lines = [header("skills for the skill picker, from the client's SkillLine")]
-    lines.append("-- { title, { { skill id, name }, ... } } in display order")
+    lines.append("-- { title, { { skill id, name, has recipes (1/0) }, ... } } in display order")
     lines.append("O.Data.skills = {")
     count = 0
     for cat, title in SKILL_GROUPS:
         lines.append("    { %s, {" % lua_str(title))
-        for name, rid in sorted(groups[cat]):
-            lines.append("        { %d, %s }," % (rid, lua_str(name)))
+        for name, rid, recipes in sorted(groups[cat]):
+            lines.append("        { %d, %s, %d }," % (rid, lua_str(name), recipes))
             count += 1
         lines.append("    } },")
     lines.append("}")
