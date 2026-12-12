@@ -388,20 +388,22 @@ if hooksecurefunc and ChatEdit_InsertLink then
 end
 
 -- A small "Favorite" pill that stars whatever get() returns ({ id, name }, or nil while there's nothing).
+-- b.kind may be changed later (a screen that learns its kind when first opened).
 function UI:StarButton(parent, kind, get)
     local b = UI:Button(parent, "Add favorite", 100, "darkpill")
+    b.kind = kind
     function b:Refresh()
         local rec = get()
         self:SetEnabled(rec ~= nil)
-        self:SetSelected(rec ~= nil and O.Favorites:Has(kind, rec.id))
+        self:SetSelected(rec ~= nil and O.Favorites:Has(self.kind, rec.id))
         self:SetLabel(self.selected and "Favorite" or "Add favorite")
     end
     b:SetScript("OnClick", function(self)
         local rec = get()
-        if rec then O.Favorites:Toggle(kind, rec) end
+        if rec then O.Favorites:Toggle(self.kind, rec) end
         self:Refresh()
     end)
-    O:Listen("FAVORITES_CHANGED", function(k) if k == kind then b:Refresh() end end)
+    O:Listen("FAVORITES_CHANGED", function(k) if k == b.kind then b:Refresh() end end)
     b:Refresh()
     return b
 end

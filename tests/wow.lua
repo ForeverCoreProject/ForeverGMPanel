@@ -58,6 +58,11 @@ local methods = {
     CreateFontString = function() return newFrame("FontString") end,
     GetFrameLevel = function() return 1 end,
     SetPoint = function(self) self.__points = self.__points + 1 end,
+    -- Model frames: remember what was asked for, so a test can see what a preview would draw.
+    SetCreature = function(self, id, display) self.__creature, self.__display, self.__model = id, display, nil end,
+    SetDisplayInfo = function(self, display) self.__display, self.__creature, self.__model = display, nil, nil end,
+    SetModel = function(self, file) self.__model, self.__creature, self.__display = file, nil, nil end,
+    ClearModel = function(self) self.__model, self.__creature, self.__display = nil, nil, nil end,
 }
 -- WoW's widget methods are capitalised; Overseer's own fields are not. Only a missing method is a no-op,
 -- so a field the addon never set reads as nil, as on a real frame.

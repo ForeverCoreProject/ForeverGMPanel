@@ -16,7 +16,7 @@ shows the exact `.command` it sends, so you also learn the commands as you go.
 | **Players** | The player card: one name at the top, then go to, summon, revive, repair, freeze, info, level, money, rename, resets, learning spells, professions and skills, removing auras, and finding alts by account, IP or email; deleted characters (list, restore, purge), erase, and character dumps |
 | **Items** | **Gift an item**: search any item or item set, preview it (tooltip and your character wearing it), then give it to anyone, straight into their bags or by mail |
 | **Travel** | Teleport yourself, a player or a group; coordinates; find and save places |
-| **Builder** | Spawn (saved or for now), move, turn, use, inspect, list and delete creatures and objects; make a creature follow, come, say or yell |
+| **Builder** | **Find a creature / an object**: search by name or entry, see it turning in 3D, then spawn it, try it for a moment, go to one or list where it spawns; spawn (saved or for now), move, turn, use, inspect, list and delete creatures and objects; make a creature follow, come, say or yell |
 | **Moderation** | Kick, mute, ban (character or account), unban, ban history |
 | **World** | Announcements, on-screen notices (to everyone or to GMs), game events and their details, finding quests and spells |
 | **Server** | MOTD, save, restart or shutdown with a countdown (or once the server is empty), stop now, cancel, reload data and the config |

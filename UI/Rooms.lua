@@ -37,6 +37,8 @@ UI.ROOMS = {
         { id = "favorites", label = "Favorite places", screen = "favorites", kinds = { "place" }, title = "Favorite places" },
     } },
     { id = "builder", label = "Builder", entries = {
+        { id = "creatures", label = "Find a creature", screen = "spawnpicker", kind = "creature" },
+        { id = "objects",   label = "Find an object",  screen = "spawnpicker", kind = "object" },
         { id = "npc",    label = "Creatures" },
         { id = "object", label = "Objects" },
         { id = "favorites", label = "Favorites", screen = "favorites", kinds = { "creature", "object" }, title = "Favorite creatures and objects" },

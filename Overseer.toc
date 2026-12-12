@@ -21,6 +21,7 @@ Core\Items.lua
 Core\Tickets.lua
 Core\State.lua
 Core\Favorites.lua
+Core\Spawns.lua
 
 # Widgets and the window
 UI\Widgets.lua
@@ -36,6 +37,7 @@ Screens\Tickets.lua
 Screens\Console.lua
 Screens\Gift.lua
 Screens\Favorites.lua
+Screens\Builder.lua
 Screens\Search.lua
 Screens\Settings.lua
 

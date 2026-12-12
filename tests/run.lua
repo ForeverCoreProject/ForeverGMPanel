@@ -445,6 +445,80 @@ check(search.favs[1] and search.favs[1]:IsShown() and search.favs[1].rec.id == "
 search:Update("zzzz")
 check(not search.favRow:IsShown(), "and hides the row when none match")
 
+------------------------------------------------------------------ builder: find, preview, place
+-- Answer the newest request for `cmd` as the server would: its lines, then ok (or failed).
+local function answer(cmd, lines, failed)
+    W.advance(0.5)
+    for i = #W.sent, 1, -1 do
+        local echo = W.sent[i].text:match("^i(%w%w%w%w)" .. cmd:gsub("%p", "%%%0") .. "$")
+        if echo then
+            W.reply("a" .. echo)
+            for _, l in ipairs(lines or {}) do W.reply("m" .. echo .. l) end
+            W.reply((failed and "f" or "o") .. echo)
+            return true
+        end
+    end
+    return false
+end
+local SP = O.Spawns
+local npcLine = "68 - |cffffffff|Hcreature_entry:68|h[Stormwind City Guard]|h|r "
+local goLine = "1617 - |cffffffff|Hgameobject_entry:1617|h[Silverleaf]|h|r "
+local pc = SP.ParseLine("creature", npcLine)
+check(pc and pc.id == 68 and pc.name == "Stormwind City Guard", "a lookup creature line (trinity_string 514)")
+local po = SP.ParseLine("object", goLine)
+check(po and po.id == 1617 and po.name == "Silverleaf", "a lookup object line (trinity_string 516)")
+eq(SP.ParseLine("object", "Only the first 50 results are shown."), nil, "the result-cap line is no object")
+
+local npcs = O.Window:Open("builder", "creatures")
+eq(npcs.kind, "creature", "Find a creature picks creatures")
+npcs.search:SetText("guard")
+npcs:Find()
+check(answer("lookup creature guard", { npcLine, "69 - |cffffffff|Hcreature_entry:69|h[Timber Wolf]|h|r " }), "the creature search asks the server")
+eq(#npcs.results, 2, "both creatures are listed")
+npcs:Select(npcs.results[1])
+eq(npcs.model.__creature, 68, "a creature is previewed by its entry")
+check(npcs.model:IsShown(), "and its model shows")
+sends = #W.sent
+npcs:RunAction(npcs.buttons[1].actionId)
+W.advance(0.5)
+check(sentSince(sends, "npc add 68"), "Spawn here sends npc add")
+sends = #W.sent
+npcs:RunAction(npcs.buttons[2].actionId)
+W.advance(0.5)
+check(sentSince(sends, "npc add temp noloot 68"), "Spawn for now sends a temporary spawn")
+npcs.star:GetScript("OnClick")(npcs.star)
+check(FV:Has("creature", 68), "a picked creature can be starred")
+
+local objs = O.Window:Open("builder", "objects")
+eq(objs.kind, "object", "Find an object picks objects")
+check(objs.star.kind == "object", "its star stars objects")
+objs.search:SetText("1617")
+objs:Find()
+check(objs.selected and objs.selected.id == 1617, "a typed entry selects the object")
+check(answer("gobject info 1617", { "Entry: 1617", "Type: 3", "DisplayID: 1", "Name: Silverleaf" }), "its model is asked of the server")
+eq(objs.model.__model, O.Data.objectModels[1], "the object's display becomes its model FileDataID")
+check(objs.model:IsShown(), "and the model shows")
+eq(SP.displays[1617] and SP.displays[1617].name, "Silverleaf", "the answer is kept")
+sends = #W.sent
+objs:Select({ id = 1617 })
+W.advance(0.5)
+check(not sentSince(sends, "gobject info"), "a second look at it asks nothing")
+eq(objs.model.__model, O.Data.objectModels[1], "and draws it from what was kept")
+objs:Select({ id = 999001 })
+answer("gobject info 999001", { "Entry: 999001", "DisplayID: 99999999" })
+check(not objs.model:IsShown() and objs.modelNote:GetText():find("No model"), "a display the client lacks says so")
+objs:Select({ id = 1617 })
+sends = #W.sent
+objs:RunAction(objs.buttons[2].actionId)
+W.advance(0.5)
+check(sentSince(sends, "gobject add temp 1617 30"), "Try for 30 seconds places it for now")
+-- A favorite creature's Show opens the picker on it.
+O.Window:Open("builder", "creatures"):Select({ id = 69 })
+local bfav = O.Window:Open("builder", "favorites")
+favRow(bfav, "creature", 68).open:GetScript("OnClick")()
+local npcsAgain = O.Window:Open("builder", "creatures")
+check(npcsAgain.selected and npcsAgain.selected.id == 68, "a favorite creature opens Find a creature on it")
+
 ------------------------------------------------------------------ tickets
 local TK = O.Tickets
 -- The exact strings ForeverCore's world database holds (trinity_string 2017-2025), colors and all.
