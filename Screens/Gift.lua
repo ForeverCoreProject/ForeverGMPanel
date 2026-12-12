@@ -79,7 +79,7 @@ UI:Screen("gift", { Build = function(parent)
         r:SetScript("OnClick", function(self)
             if IsModifiedClick and IsModifiedClick("CHATLINK") and self.item and not self.item.set then
                 local info = Items.Info(self.item.id)
-                if info.link then ChatEdit_InsertLink(info.link) end
+                if info.link and ChatEdit_InsertLink then ChatEdit_InsertLink(info.link) end
                 return
             end
             s:Select(self.item)

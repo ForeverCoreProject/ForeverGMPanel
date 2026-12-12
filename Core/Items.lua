@@ -170,9 +170,16 @@ end
 
 -- The client's view of an item: icon, colored name, quality, max stack. Fields can be nil until the client
 -- has the item cached; GET_ITEM_INFO_RECEIVED then fires and screens redraw.
+-- Modern clients (the Forever client among them) have C_Item.GetItemInfo and no global GetItemInfo; older
+-- ones the reverse. Calling the missing one was the "Find items shows nothing" bug.
+local getItemInfo = (C_Item and C_Item.GetItemInfo) or GetItemInfo
 function Items.Info(id)
     local icon = (C_Item and C_Item.GetItemIconByID and C_Item.GetItemIconByID(id)) or (GetItemIcon and GetItemIcon(id))
-    local name, link, quality, _, _, _, _, stack = GetItemInfo(id)
+    local name, link, quality, stack
+    if getItemInfo then
+        local _
+        name, link, quality, _, _, _, _, stack = getItemInfo(id)
+    end
     return { icon = icon or "Interface\\Icons\\INV_Misc_QuestionMark", name = name, link = link,
              quality = quality, stack = stack }
 end

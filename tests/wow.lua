@@ -88,9 +88,13 @@ function IsInRaid() return false end
 function IsInGroup() return false end
 function IsControlKeyDown() return false end
 function IsModifiedClick() return false end
-function GetItemInfo(id) if id == 19019 then return "Thunderfury", "|Hitem:19019|h[Thunderfury]|h", 5, 0, 0, 0, 0, 1 end end
-function GetItemIcon() return "Interface\\Icons\\INV_Sword_39" end
-function IsEquippableItem(id) return id == 19019 end
+-- Like the Forever client (a modern one): item functions live in C_Item; the old globals GetItemInfo,
+-- GetItemIcon and IsEquippableItem do not exist, so calling one fails the tests as it fails the game.
+C_Item = {
+    GetItemInfo = function(id) if id == 19019 then return "Thunderfury", "|Hitem:19019|h[Thunderfury]|h", 5, 0, 0, 0, 0, 1 end end,
+    GetItemIconByID = function() return "Interface\\Icons\\INV_Sword_39" end,
+    IsEquippableItem = function(id) return id == 19019 end,
+}
 function StaticPopup_Show(_, text) M.popup = text; return { } end
 function ReloadUI() end
 function geterrorhandler() return function(e) error(e, 0) end end

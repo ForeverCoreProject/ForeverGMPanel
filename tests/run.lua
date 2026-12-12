@@ -367,6 +367,32 @@ ts:Do("assign", UnitName("player"))
 W.advance(1)
 check(sentSince(before, "ticket bug assign 11 Gamemaster"), "Assign to me sends the command")
 
+------------------------------------------------------------------ the gift list fills from a real lookup
+-- The lines ForeverCore actually sent (from the in-game saved log), with the client's legacy item globals absent.
+check(GetItemInfo == nil, "the stub client has no global GetItemInfo, like the Forever client")
+local g = O.Window:Open("items", "gift")
+g.search:SetText("Thunderfury")
+local findReq
+local origRun = T.Run
+T.Run = function(self, cmd, cb, opts) findReq = origRun(self, cmd, cb, opts); return findReq end
+g:Find()
+T.Run = origRun
+W.advance(1)
+check(findReq and findReq.cmd == "lookup item Thunderfury", "Find asks the server")
+local fecho = findReq.echo
+for _, ln in ipairs({
+    "289294 - |cffffffff|Hitem:289294:0:0:0:0:0:0:0:0|h[Thunderfury, Blessed Blade of the Windseeker]|h|r ",
+    "17802 - |cffffffff|Hitem:17802:0:0:0:0:0:0:0:0|h[Thunderfury, Blessed Blade of the Windseeker DEPRECATED]|h|r ",
+    "19019 - |cffffffff|Hitem:19019:0:0:0:0:0:0:0:0|h[Thunderfury, Blessed Blade of the Windseeker]|h|r " }) do
+    if fecho then W.reply("m" .. fecho .. ln) else W.fire("CHAT_MSG_SYSTEM", ln) end
+end
+if fecho then W.reply("o" .. fecho) else W.advance(T.CHAT_WINDOW + 0.1) end
+eq(#g.results, 3, "the three Thunderfury results are in the list")
+local shown = 0
+for _, r in ipairs(g.rows) do if r:IsShown() then shown = shown + 1 end end
+eq(shown, 3, "and three rows are drawn")
+eq(g.rows[3].name:GetText(), "Thunderfury", "a cached item shows the client's own name")
+
 ------------------------------------------------------------------ server colors on parchment
 local UIx = O.UI
 check(UIx.ContrastOnPaper(1, 1, 1) < 2, "white on the paper is unreadable (the instrument can say so)")

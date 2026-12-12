@@ -241,7 +241,9 @@ UI:Screen("tickets", { Build = function(parent)
     local summon = pbtn("Summon", function() if s.open then O.Transport:Run("summon " .. s.open.player, nil, { source = "tickets", label = "Summon ticket's player" }) end end)
     summon:SetPoint("LEFT", goTo, "RIGHT", 4, 0)
     local whisper = pbtn("Whisper", function()
-        if s.open and ChatFrame_SendTell then ChatFrame_SendTell(s.open.player) end
+        if not s.open then return end
+        local tell = (ChatFrameUtil and ChatFrameUtil.SendTell) or ChatFrame_SendTell
+        if tell then tell(s.open.player) end
     end)
     whisper:SetPoint("TOPLEFT", card, "BOTTOMLEFT", 0, -6)
     local unread = pbtn("Mark unread", function() if s.open then Tickets:MarkRead(s.open, false) end end)
