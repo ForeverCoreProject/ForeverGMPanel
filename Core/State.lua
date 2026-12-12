@@ -10,6 +10,7 @@ local State = O:Module("State")
 State.TOGGLES = {
     ["me.gm"] = "gm", ["me.visible"] = "visible", ["me.fly"] = "fly", ["me.chat"] = "chat",
     ["me.whispers"] = "whispers", ["me.god"] = "god", ["me.cooldown"] = "cooldown",
+    ["me.casttime"] = "casttime", ["me.power"] = "power", ["me.waterwalk"] = "waterwalk", ["me.taxi"] = "taxi",
 }
 State.values = {}
 

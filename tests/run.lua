@@ -71,6 +71,119 @@ check(#O.Catalog:Search("ban") >= 4, "search finds the ban actions")
 check(#O.Catalog:Search("reload loot") == 1, "search needs every word")
 check(#O.Catalog:Search("zzzz") == 0, "search can find nothing")
 
+-- ForeverGMPanel parity: each command that panel sends is a catalog action rendering exactly this, in the
+-- argument order of the ForeverCore handler (cs_*.cpp, cs_playerbot_v2.cpp).
+local parity = {
+    { "bt.status", {}, "playerbot status" },
+    { "bt.list", {}, "playerbot list" },
+    { "bt.list", { page = "2" }, "playerbot list 2" },
+    { "bt.count", {}, "playerbot count" },
+    { "bt.health", {}, "playerbot health" },
+    { "bt.fleethealth", {}, "playerbot fleethealth" },
+    { "bt.activity", {}, "playerbot activity" },
+    { "bt.levels", {}, "playerbot levels" },
+    { "bt.maps", {}, "playerbot maps" },
+    { "bt.population", {}, "playerbot population" },
+    { "bt.stuck", {}, "playerbot stuck" },
+    { "bt.loginall", {}, "playerbot loginall" },
+    { "bt.loginall", { cap = "20" }, "playerbot loginall 20" },
+    { "bt.logoutall", {}, "playerbot logoutall" },
+    { "bt.summonall", {}, "playerbot summonall" },
+    { "bt.levelall", { level = "60" }, "playerbot levelall 60" },
+    { "bt.reload", {}, "playerbot reload" },
+    { "bt.login", { name = "Raveni" }, "playerbot login Raveni" },
+    { "bt.logout", { name = "Raveni" }, "playerbot logout Raveni" },
+    { "bt.delete", { name = "Raveni" }, "playerbot delete Raveni" },
+    { "bt.wipefleet", {}, "playerbot wipefleet confirm" },
+    { "bt.worldpop", {}, "bot population" },
+    { "bt.setpop", {}, "bot population medium" },
+    { "bt.setpop", { level = "file" }, "bot population file" },
+    { "me.casttime", { state = "on" }, "cheat casttime on" },
+    { "me.power", { state = "off" }, "cheat power off" },
+    { "me.waterwalk", { state = "on" }, "cheat waterwalk on" },
+    { "me.taxi", { state = "on" }, "cheat taxi on" },
+    { "me.cheats", {}, "cheat status" },
+    { "pl.explore", {}, "cheat explore 1" },
+    { "me.morph", { display = "1234" }, "morph 1234" },
+    { "me.demorph", {}, "demorph" },
+    { "me.scale", { scale = "1.5" }, "modify scale 1.5" },
+    { "me.die", {}, "die" },
+    { "me.respawn", {}, "respawn" },
+    { "me.cooldowns", {}, "cooldown" },
+    { "me.dismount", {}, "dismount" },
+    { "me.save", {}, "save" },
+    { "me.bank", {}, "bank" },
+    { "me.mailbox", {}, "mailbox" },
+    { "me.auras", {}, "list auras" },
+    { "me.guid", {}, "guid" },
+    { "me.time", {}, "time" },
+    { "pl.repair", {}, "repairitems" },
+    { "pl.repair", { name = "Jaina" }, "repairitems Jaina" },
+    { "pl.combatstop", { name = "Jaina" }, "combatstop Jaina" },
+    { "pl.learnlevel", {}, "learn all mylevel" },
+    { "pl.learncrafts", { name = "Jaina" }, "learn all crafts Jaina" },
+    { "pl.learnrecipes", { profession = "Enchanting" }, "learn all recipes Enchanting" },
+    { "pl.setskill", { skill = "333", level = "300", max = "300" }, "setskill 333 300 300" },
+    { "pl.setskill", { skill = "333", level = "150" }, "setskill 333 150" },
+    { "pl.unaura", {}, "unaura all" },
+    { "pl.unauraself", {}, "unaura self all" },
+    { "pl.deleted", {}, "character deleted list" },
+    { "pl.restore", { who = "Arthas", newname = "Arthos" }, "character deleted restore Arthas Arthos" },
+    { "pl.purge", { who = "Arthas" }, "character deleted delete Arthas" },
+    { "pl.erase", { name = "Arthas" }, "character erase Arthas" },
+    { "pl.pdumpw", { file = "arthas.dump", name = "Arthas" }, "pdump write arthas.dump Arthas" },
+    { "pl.pdumpl", { file = "arthas.dump", account = "BOB", newname = "Arthos" }, "pdump load arthas.dump BOB Arthos" },
+    { "bd.npctemp", { entry = "68" }, "npc add temp noloot 68" },
+    { "bd.npccome", {}, "cometome" },
+    { "bd.npcfollow", {}, "npc follow" },
+    { "bd.npcunfollow", {}, "npc follow stop" },
+    { "bd.npcsay", { text = "For the Alliance!" }, "npc say For the Alliance!" },
+    { "bd.npcyell", { text = "Run!" }, "npc yell Run!" },
+    { "bd.npclist", { entry = "68" }, "list creature 68" },
+    { "bd.npcgo", { guid = "4567" }, "go creature 4567" },
+    { "bd.gotemp", { entry = "123" }, "gobject add temp 123 30" },
+    { "bd.goinfo", { entry = "123" }, "gobject info 123" },
+    { "bd.goinfoguid", { guid = "4567" }, "gobject info guid 4567" },
+    { "bd.goactivate", { guid = "4567" }, "gobject activate 4567" },
+    { "bd.gomove", { guid = "4567" }, "gobject move 4567" },
+    { "bd.goturn", { guid = "4567" }, "gobject turn 4567" },
+    { "bd.golist", { entry = "123", count = "5" }, "list object 123 5" },
+    { "bd.gogo", { guid = "4567" }, "go gameobject 4567" },
+    { "bd.gogoid", { entry = "123" }, "go gameobject id 123" },
+    { "wd.gmnotify", { text = "Restart soon" }, "gmnotify Restart soon" },
+    { "wd.evinfo", { id = "12" }, "event info 12" },
+    { "wd.quest", { text = "Defias" }, "lookup quest Defias" },
+    { "wd.spell", { text = "Frostbolt" }, "lookup spell Frostbolt" },
+    { "sv.idlerestart", {}, "server idlerestart 300" },
+    { "sv.idleshutdown", { seconds = "60", reason = "patch" }, "server idleshutdown 60 patch" },
+    { "sv.exit", {}, "server exit" },
+    { "sv.reloadconfig", {}, "reload config" },
+}
+for _, p in ipairs(parity) do
+    local a = A[p[1]]
+    check(a ~= nil, "parity action " .. p[1] .. " exists")
+    if a then eq(O.Catalog:Render(a, p[2]), p[3], p[1] .. " renders") end
+end
+-- Whatever deletes, wipes, stops the server or rewrites saved spawns asks first.
+for _, id in ipairs({ "bt.logoutall", "bt.levelall", "bt.reload", "bt.delete", "bt.wipefleet", "me.die", "pl.purge", "pl.erase",
+                      "pl.pdumpw", "pl.pdumpl", "bd.gomove", "bd.goturn", "sv.idlerestart", "sv.idleshutdown", "sv.exit",
+                      "sv.reloadconfig" }) do
+    check(A[id] and A[id].danger, id .. " is destructive and asks first")
+end
+for _, id in ipairs({ "bt.status", "bt.count", "bt.summonall", "bt.worldpop", "me.cheats", "wd.quest" }) do
+    check(A[id] and not A[id].danger, id .. " runs without asking")
+end
+-- The Bots room is a door, with every entry reachable, and its actions turn up in search.
+local bots = O.UI:Room("bots")
+check(bots ~= nil and not bots.hidden, "the Bots room is a door")
+for _, e in ipairs(bots and bots.entries or {}) do check(#O.Catalog:For("bots", e.id) > 0, "bots/" .. e.id .. " has actions") end
+local found = {}
+for _, a in ipairs(O.Catalog:Search("playerbot")) do found[a.id] = true end
+check(found["bt.wipefleet"] and found["bt.status"], "search finds the bot actions")
+check(#O.Catalog:Search("wipe") == 1, "search finds wipefleet by a tag")
+-- The new cheats are toggles the GM bar can show.
+for _, id in ipairs({ "me.casttime", "me.power", "me.waterwalk", "me.taxi" }) do check(O.State.TOGGLES[id] ~= nil, id .. " is a toggle") end
+
 ------------------------------------------------------------------ items
 local it = O.Items.ParseLine("19019 - |cffffffff|Hitem:19019::::::::::::|h[Thunderfury, Blessed Blade of the Windseeker]|h|r")
 eq(it and it.id, 19019, "a lookup line's id")
@@ -222,6 +335,15 @@ list:Run(card)
 check(W.popup and W.popup:find("ban character Arthas 1d botting", 1, true), "a ban asks, naming the command")
 W.advance(0.3)
 check(not sentSince(sends, "ban character"), "nothing is sent before Yes")
+
+-- So does wiping the bot fleet, from the Bots room.
+local botList = O.Window:Open("bots", "remove")
+sends = #W.sent
+W.popup = nil
+botList:Run(botList.cards["bt.wipefleet"])
+check(W.popup and W.popup:find("playerbot wipefleet confirm", 1, true), "wiping the fleet asks, naming the command")
+W.advance(0.3)
+check(not sentSince(sends, "wipefleet"), "the fleet is not wiped before Yes")
 
 ------------------------------------------------------------------ tickets
 local TK = O.Tickets

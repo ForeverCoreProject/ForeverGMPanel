@@ -13,12 +13,14 @@ UI.ROOMS = {
         { id = "tickets",  label = "Tickets",      screen = "tickets",
           badge = function() local n, unread = O.Tickets:Count(); return n > 0 and (unread > 0 and string.format(" (%d new)", unread) or string.format(" (%d)", n)) or "" end },
         { id = "me",       label = "My GM state" },
+        { id = "tools",    label = "Quick actions" },
         { id = "server",   label = "Server" },
     } },
     { id = "players", label = "Players", entries = {
         { id = "card",      label = "Player card", subject = "player" },
         { id = "character", label = "Character",   subject = "player" },
         { id = "find",      label = "Find players" },
+        { id = "deleted",   label = "Deleted and dumps" },
     } },
     { id = "items", label = "Items", entries = {
         { id = "gift", label = "Gift an item", screen = "gift" },
@@ -41,10 +43,17 @@ UI.ROOMS = {
     { id = "world", label = "World", entries = {
         { id = "messages", label = "Messages" },
         { id = "events",   label = "Events" },
+        { id = "lookup",   label = "Quests and spells" },
     } },
     { id = "server", label = "Server", entries = {
         { id = "control", label = "Control" },
         { id = "reload",  label = "Reload data" },
+    } },
+    { id = "bots", label = "Bots", entries = {
+        { id = "reports", label = "Reports" },
+        { id = "world",   label = "World bots" },
+        { id = "fleet",   label = "Fleet" },
+        { id = "remove",  label = "Delete bots" },
     } },
     { id = "console", label = "Console", entries = {
         { id = "console", label = "Command log", screen = "console" },

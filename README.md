@@ -12,20 +12,21 @@ shows the exact `.command` it sends, so you also learn the commands as you go.
 
 | Room | What it's for |
 |---|---|
-| **Desk** | Connection status, quick toggles (GM, visible, fly, god, whispers, cooldowns), shortcuts, recent commands, and **Tickets**: bug, complaint and suggestion tickets with unread marks, sorting, assign, comment, close and the player's card, kept current as any GM changes them |
-| **Players** | The player card: one name at the top, then go to, summon, revive, freeze, info, level, money, rename, resets, and finding alts by account, IP or email |
+| **Desk** | Connection status, quick toggles (GM, visible, fly, god, whispers, cooldowns, cast time, mana, water walking, flight paths), quick actions (morph, size, auras, kill, respawn, bank, mailbox), shortcuts, recent commands, and **Tickets**: bug, complaint and suggestion tickets with unread marks, sorting, assign, comment, close and the player's card, kept current as any GM changes them |
+| **Players** | The player card: one name at the top, then go to, summon, revive, repair, freeze, info, level, money, rename, resets, learning spells, professions and skills, removing auras, and finding alts by account, IP or email; deleted characters (list, restore, purge), erase, and character dumps |
 | **Items** | **Gift an item**: search any item or item set, preview it (tooltip and your character wearing it), then give it to anyone, straight into their bags or by mail |
 | **Travel** | Teleport yourself, a player or a group; coordinates; find and save places |
-| **Builder** | Spawn, move, inspect and delete creatures and objects |
+| **Builder** | Spawn (saved or for now), move, turn, use, inspect, list and delete creatures and objects; make a creature follow, come, say or yell |
 | **Moderation** | Kick, mute, ban (character or account), unban, ban history |
-| **World** | Announcements, on-screen notices, game events |
-| **Server** | MOTD, save, restart or shutdown with a countdown, cancel, reload data |
+| **World** | Announcements, on-screen notices (to everyone or to GMs), game events and their details, finding quests and spells |
+| **Server** | MOTD, save, restart or shutdown with a countdown (or once the server is empty), stop now, cancel, reload data and the config |
+| **Bots** | PlayerbotV2: fleet reports (status, count, list, health, activity, levels, maps, stuck, population), world bot population, log in / out, summon and level the fleet, delete a bot or wipe the fleet |
 | **Console** | Every command run, with its full output, and a box to run any command at all |
 
 Plus a **search** over all actions (Ctrl-F or the magnifier), a small **GM bar** for use while playing, and a
 minimap button.
 
-Destructive actions (bans, kicks, resets, deletes, shutdowns) show the exact command and wait for Yes.
+Destructive actions (bans, kicks, resets, deletes, erases, shutdowns, wiping the bot fleet) show the exact command and wait for Yes.
 
 ## How it talks to the server
 

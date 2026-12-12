@@ -58,7 +58,11 @@ Rooms are tasks. Each room has its entries down the side, as in GuildOS.
    instance binds and boss state, disables, AH bot.
 8. **Server**: reload tables (grouped, not 106 buttons), shutdown / restart with countdown + cancel, MOTD,
    closed mode, log level, saves.
-9. **Dev** (hidden unless turned on): debug, mmaps, scenes, sound / movie, packet-ish tools.
+9. **Bots** (ForeverCore's PlayerbotV2): fleet reports, world bot population, log in / out, summon and level the
+   fleet, delete a bot or wipe the fleet. The `.playerbot` and `.bot` commands, checked against
+   `src/modules/PlayerbotV2/Commands/cs_playerbot_v2.cpp`. Added for parity with ForeverGMPanel (a feature list
+   only, nothing copied: it carries no license).
+10. **Dev** (hidden unless turned on): debug, mmaps, scenes, sound / movie, packet-ish tools.
 
 ## Always on hand
 
