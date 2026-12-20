@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/blairham/Overseer/compare/v0.2.0...v0.2.1) (2026-12-20)
+
+
+### Fixed
+
+* wrap a choice's buttons to fit its card ([#15](https://github.com/blairham/Overseer/issues/15)) ([1222d96](https://github.com/blairham/Overseer/commit/1222d96f0d3a3ff814cb8572fee18044cab9a985))
+
 ## [0.2.0](https://github.com/blairham/Overseer/compare/v0.1.2...v0.2.0) (2026-12-15)
 
 
