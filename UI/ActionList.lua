@@ -124,16 +124,27 @@ local function layoutCard(card, width)
     if card.toggle then
         y = math.min(y, -38)
     else
-        local x, rowTop = pad, y - 4
+        local x, rowTop, rowH = pad, y - 4, BLOCK_H
+        local inner = width - 2 * pad
         for _, b in ipairs(card.blocks) do
+            -- A choice wider than the card wraps its pills, and its block grows to fit.
+            local h = BLOCK_H
+            if b.field.type == "choice" then
+                local wrapAt = b.widget.natural > inner and inner or nil
+                h = BLOCK_H - UI.FIELD + b.widget:Wrap(wrapAt)
+                b.w = math.max(b.widget:GetWidth(), 120)
+                b.caption:SetWidth(b.w)
+                b:SetSize(b.w, h)
+            end
             if x > pad and x + b.w > width - pad then
-                x, rowTop = pad, rowTop - BLOCK_H - 2
+                x, rowTop, rowH = pad, rowTop - rowH - 2, BLOCK_H
             end
             b:ClearAllPoints()
             b:SetPoint("TOPLEFT", x, rowTop)
             x = x + b.w + 12
+            rowH = math.max(rowH, h)
         end
-        y = #card.blocks > 0 and (rowTop - BLOCK_H - 4) or (y - 4)
+        y = #card.blocks > 0 and (rowTop - rowH - 4) or (y - 4)
         card.run:ClearAllPoints()
         card.run:SetPoint("TOPLEFT", pad, y)
         card.preview:ClearAllPoints()

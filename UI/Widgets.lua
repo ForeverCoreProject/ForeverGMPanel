@@ -196,16 +196,16 @@ function UI:Input(parent, width, opts)
 end
 
 -- A row of pills, one per option; :GetValue(), :SetValue(v). onChange(value).
+-- holder.natural is the one-row width; :Wrap(width) breaks the pills into rows no wider than `width` and
+-- returns the height (a choice with many options, like the enchant slots, would otherwise run off its card).
+local CHOICE_GAP, CHOICE_ROW = 4, UI.FIELD + 2
 function UI:Choice(parent, options, value, onChange, dark)
     local holder = CreateFrame("Frame", nil, parent)
     holder.buttons, holder.value = {}, value
-    local x = 0
     for _, opt in ipairs(options) do
         local b = UI:Button(holder, opt.label, 60, dark and "darkpill" or "pill")
         UI:FitButton(b, 48)
         b:SetHeight(UI.FIELD - 2)
-        b:SetPoint("LEFT", x, 0)
-        x = x + b:GetWidth() + 4
         b:SetScript("OnClick", function()
             holder:SetValue(opt.value)
             if onChange then onChange(opt.value) end
@@ -213,7 +213,22 @@ function UI:Choice(parent, options, value, onChange, dark)
         b.value = opt.value
         holder.buttons[#holder.buttons + 1] = b
     end
-    holder:SetSize(math.max(1, x - 4), UI.FIELD)
+    function holder:Wrap(width)
+        local x, y, widest = 0, 0, 0
+        for _, b in ipairs(self.buttons) do
+            local w = b:GetWidth()
+            if x > 0 and width and x + w > width then x, y = 0, y - CHOICE_ROW end
+            b:ClearAllPoints()
+            b:SetPoint("TOPLEFT", x, y - 1)
+            x = x + w + CHOICE_GAP
+            widest = math.max(widest, x - CHOICE_GAP)
+        end
+        local h = -y + UI.FIELD
+        self:SetSize(math.max(1, widest), h)
+        return h
+    end
+    holder:Wrap(nil)
+    holder.natural = holder:GetWidth()
     function holder:SetValue(v)
         self.value = v
         for _, b in ipairs(self.buttons) do b:SetSelected(b.value == v) end

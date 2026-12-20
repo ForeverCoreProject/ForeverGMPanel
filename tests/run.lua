@@ -621,6 +621,17 @@ for _, r in ipairs(picker.rows) do if r:IsShown() and r.item.value == "1900" the
 check(cr ~= nil, "Crusader is listed")
 if cr then cr:GetScript("OnClick")(cr) end
 eq(eb.widget:GetText(), "1900", "picking Crusader fills 1900")
+-- Nineteen slots don't fit in one row: the pills wrap inside the card, so Legs stays on it and Feet is drawn.
+do
+    local sb = pickBlock(enchantCard, "slot")
+    local inner = enchantCard:GetWidth() - 2 * O.UI.PAD
+    check(sb.widget.natural > inner, "the slot pills are wider than the card in one row (got " .. sb.widget.natural .. ", card " .. inner .. ")")
+    check(sb.widget:GetWidth() <= inner, "they wrap to the card's width (got " .. sb.widget:GetWidth() .. ", card " .. inner .. ")")
+    check(sb.widget:GetHeight() > O.UI.FIELD, "into more than one row")
+    check(sb:GetHeight() >= sb.widget:GetHeight() + 16, "and the block grows to hold them")
+    local small = O.UI:Choice(UIParent, { { value = 1, label = "Yes" }, { value = 2, label = "No" } }, 1)
+    eq(small:GetHeight(), O.UI.FIELD, "a short choice stays one row")
+end
 
 ------------------------------------------------------------------ tickets
 local TK = O.Tickets
