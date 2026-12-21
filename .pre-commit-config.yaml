@@ -1,0 +1,34 @@
+# Pre-commit configuration (a Lua WoW addon, so the Go hooks of the baseline do not apply).
+# The addon folders are upstream's bytes: the whitespace hooks and misspell skip them, since every needless change is
+# a future sync conflict. Install: pre-commit install
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: trailing-whitespace
+        exclude: ^(dist/|Forever)
+      - id: end-of-file-fixer
+        exclude: ^(dist/|Forever)
+      - id: check-yaml
+      - id: check-added-large-files
+        args: ['--maxkb=1024']   # ForeverBotsPanel_Locales.lua is ~930 KB
+      - id: detect-private-key
+
+  - repo: https://github.com/blairham/pre-commit-hooks
+    rev: v0.4.0
+    hooks:
+      - id: check-conflict-markers
+
+  # US English over our own prose; upstream's addon files are left as written.
+  - repo: https://github.com/golangci/misspell
+    rev: v0.8.0
+    hooks:
+      - id: misspell
+        args: [-locale, US, -error]
+        files: \.(md|ya?ml)$
+        exclude: ^Forever
+
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks

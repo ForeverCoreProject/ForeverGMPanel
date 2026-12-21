@@ -1,0 +1,33 @@
+# A vX.Y.Z tag publishes the addon as a GitHub release the launcher can install: the zip from `make package` and a
+# BigWigs-packager-style release.json that marks it as the WoW Forever (interface 16001) build. The website lists this
+# repository in its sources.json and reads both.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Package and check
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          make check VERSION="${TAG#v}"
+          name=$(make -s print-zip)
+          zip="$name-${TAG#v}.zip"
+          test -f "dist/$zip"
+          jq -n --arg name "$name" --arg tag "$TAG" --arg zip "$zip" \
+            '{releases: [{name: $name, version: $tag, filename: $zip, nolib: false,
+                          metadata: [{flavor: "forever", interface: 16001}]}]}' > dist/release.json
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          . ./UPSTREAM
+          gh release create "$TAG" dist/*.zip dist/release.json --title "$TAG" \
+            --notes "Built at ${GITHUB_SHA}, based on Karrz1/ForeverCore $REF. GPL-2.0-or-later; see README.md for credits."
