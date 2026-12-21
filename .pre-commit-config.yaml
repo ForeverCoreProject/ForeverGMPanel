@@ -1,17 +1,17 @@
-# Pre-commit configuration (a Lua WoW addon, so the Go hooks of the baseline do not apply).
-# The addon folders are upstream's bytes: the whitespace hooks and misspell skip them, since every needless change is
-# a future sync conflict. Install: pre-commit install
+# Pre-commit configuration for ForeverGMPanel (a Lua WoW addon, so the Go hooks of the baseline do not apply).
+# Install: pre-commit install
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v6.0.0
     hooks:
       - id: trailing-whitespace
-        exclude: ^(dist/|Forever)
+        exclude: ^dist/
       - id: end-of-file-fixer
-        exclude: ^(dist/|Forever)
+        exclude: ^dist/
       - id: check-yaml
+      # The fonts and the art are binary; each is under this limit.
       - id: check-added-large-files
-        args: ['--maxkb=1024']   # ForeverBotsPanel_Locales.lua is ~930 KB
+        args: ['--maxkb=500']
       - id: detect-private-key
 
   - repo: https://github.com/blairham/pre-commit-hooks
@@ -19,14 +19,13 @@ repos:
     hooks:
       - id: check-conflict-markers
 
-  # US English over our own prose; upstream's addon files are left as written.
+  # US English over prose and comments.
   - repo: https://github.com/golangci/misspell
     rev: v0.8.0
     hooks:
       - id: misspell
         args: [-locale, US, -error]
-        files: \.(md|ya?ml)$
-        exclude: ^Forever
+        files: \.(md|ya?ml|lua|toc)$
 
   - repo: https://github.com/gitleaks/gitleaks
     rev: v8.30.1

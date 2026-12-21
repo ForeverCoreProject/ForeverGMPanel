@@ -1,29 +1,31 @@
-# ForeverGMPanel - a WoW Forever addon from Karrz's bot tree, packaged for the TrinityForeverCore launcher. Nothing to compile.
-#   make package          dist/ForeverGMPanel-<version>.zip
-#   make check            package, then check the zip the way the launcher's website reads it
-#   make sync REF=<ref>   merge upstream's changes since UPSTREAM's REF (three-way; keeps our edits)
-#   make clean            remove dist/ and build/
+# ForeverGMPanel - a World of Warcraft addon; nothing to compile.
+#   make test      headless tests (Lua 5.1+ with a stubbed WoW API)
+#   make install   link this checkout into the game's AddOns folder (set WOW_ADDONS)
+#   make package   dist/ForeverGMPanel-<version>.zip, ready to unzip into AddOns
+#   make data      regenerate Data/*.lua from the world database and the client's DB2 files (tools/gendata.py)
 
-VERSION ?= 0.0.0-dev
-ZIP := ForeverGMPanel
-FOLDERS := ForeverGMPanel
+VERSION := $(shell awk '/^.. Version:/ { print $$3 }' ForeverGMPanel.toc)
+LUA ?= lua
 
-.PHONY: package check test sync clean print-zip
+.PHONY: test check install package data clean
+
+test:
+	$(LUA) tests/run.lua .
+
+check: test
+
+install:
+	@test -n "$(WOW_ADDONS)" || { echo "Set WOW_ADDONS to the game's Interface/AddOns folder"; exit 1; }
+	ln -sfn "$(CURDIR)" "$(WOW_ADDONS)/ForeverGMPanel"
 
 package:
-	tools/package.sh $(VERSION) $(ZIP) $(FOLDERS)
+	rm -rf dist && mkdir -p dist/ForeverGMPanel
+	cp -R ForeverGMPanel.toc Bindings.xml LICENSE NOTICE.md README.md Core Data UI Screens Media dist/ForeverGMPanel/
+	cd dist && zip -qr ForeverGMPanel-$(VERSION).zip ForeverGMPanel
+	@echo dist/ForeverGMPanel-$(VERSION).zip
 
-check: package
-	tools/check.sh dist/$(ZIP)-$(VERSION).zip $(FOLDERS)
-
-test: check
-
-sync:
-	@test -n "$(REF)" || { echo "usage: make sync REF=<commit or branch of upstream, e.g. forever-bots>" >&2; exit 1; }
-	tools/sync.sh $(REF)
-
-print-zip:
-	@echo $(ZIP)
+data:
+	python3 -I tools/gendata.py
 
 clean:
-	rm -rf dist build
+	rm -rf dist

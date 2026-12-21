@@ -1,6 +1,0 @@
-# Where the addon folders came from: Karrz's WoW Forever Bots tree, and the commit they were last synced to. The
-# folders are ours to edit; `make sync REF=<commit or branch>` merges upstream's later changes in and bumps REF.
-REPO=https://github.com/Karrz1/ForeverCore.git
-REF=da0b2636007928cb8fa88751ff1d6e9766b6ed10
-BASE=src/modules/PlayerbotV2/Addon
-FOLDERS="ForeverGMPanel"

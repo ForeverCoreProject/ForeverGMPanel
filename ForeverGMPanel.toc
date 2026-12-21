@@ -1,0 +1,49 @@
+## Interface: 16001
+## Title: |cffFFD700ForeverGM Panel|r |cff888888GM Tools|r
+## Notes: A GM control panel for WoW Forever: find a player, item, creature or place and act on it in one click, no .commands to memorize.
+## Author: blairham
+## Version: 0.0.0-dev
+## SavedVariables: ForeverGMPanelDB
+## DefaultState: enabled
+## X-License: GPL-2.0-or-later
+
+# Core: namespace, look, transport, the command catalog
+Core\Init.lua
+Data\ClassSpells.lua
+Data\Skills.lua
+Data\ObjectModels.lua
+Data\Enchants.lua
+Core\Palette.lua
+Core\Style.lua
+Core\Transport.lua
+Core\Log.lua
+Core\Catalog.lua
+Core\Items.lua
+Core\Tickets.lua
+Core\State.lua
+Core\Favorites.lua
+Core\Spawns.lua
+Core\Picks.lua
+
+# Widgets and the window
+UI\Widgets.lua
+UI\Picker.lua
+UI\Rooms.lua
+UI\ActionList.lua
+UI\Window.lua
+UI\Bar.lua
+UI\Minimap.lua
+UI\Shots.lua
+
+# Screens
+Screens\Desk.lua
+Screens\Tickets.lua
+Screens\Console.lua
+Screens\Gift.lua
+Screens\Favorites.lua
+Screens\Builder.lua
+Screens\Search.lua
+Screens\Settings.lua
+
+# Last: start everything once the saved variables are in
+Core\Boot.lua
