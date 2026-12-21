@@ -1,9 +1,9 @@
 ----------------------------------------------------------------------
--- Overseer - Search: type what you want to do ("ban", "fly", "teleport", "reload loot") and the matching
+-- ForeverGMPanel - Search: type what you want to do ("ban", "fly", "teleport", "reload loot") and the matching
 -- actions appear as cards you can run right here. Each card says which room it lives in. Favorites whose
 -- name or id match show above the cards as buttons that open them.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 

@@ -1,10 +1,10 @@
 ----------------------------------------------------------------------
--- Overseer - start: once the saved variables are in, initialize every module in load order.
+-- ForeverGMPanel - start: once the saved variables are in, initialize every module in load order.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 
 O:On("ADDON_LOADED", function(_, name)
-    if name ~= "Overseer" or O.started then return end
+    if name ~= "ForeverGMPanel" or O.started then return end
     O.started = true
     O:InitDB()
     for _, mod in ipairs(O.modules) do
@@ -15,5 +15,5 @@ O:On("ADDON_LOADED", function(_, name)
     end
 end)
 
-BINDING_HEADER_OVERSEER = "Overseer"
-BINDING_NAME_OVERSEER_TOGGLE = "Open or close Overseer"
+BINDING_HEADER_FOREVERGMPANEL = "ForeverGMPanel"
+BINDING_NAME_FOREVERGMPANEL_TOGGLE = "Open or close ForeverGMPanel"

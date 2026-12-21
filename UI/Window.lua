@@ -1,13 +1,13 @@
 ----------------------------------------------------------------------
--- Overseer - the main window.
---   title bar   the crest, "Overseer" and the connection line; the rooms as doors standing on its bottom
+-- ForeverGMPanel - the main window.
+--   title bar   the crest, "ForeverGMPanel" and the connection line; the rooms as doors standing on its bottom
 --               line; round tools on the right (search, settings, close)
 --   side list   the open room's entries (hidden when a room has only one)
 --   content     the entry's screen, on the wood
 --   footer      the last command and how it ended
--- The window's layout follows GuildOS's (MIT, (c) 2026 danielcosta42).
+-- The layout is adapted from third-party MIT code; see NOTICE.md.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 local Style = O.Style
@@ -55,7 +55,7 @@ end
 -- Building
 ----------------------------------------------------------------------
 local function build()
-    f = CreateFrame("Frame", "OverseerWindow", UIParent)
+    f = CreateFrame("Frame", "ForeverGMPanelWindow", UIParent)
     f:SetFrameStrata("HIGH")
     f:SetMovable(true)
     f:SetResizable(true)
@@ -63,7 +63,7 @@ local function build()
     f:SetClampedToScreen(true)
     if f.SetResizeBounds then f:SetResizeBounds(MIN_W, MIN_H) elseif f.SetMinResize then f:SetMinResize(MIN_W, MIN_H) end
     f:Hide()
-    tinsert(UISpecialFrames, "OverseerWindow")   -- Escape closes it
+    tinsert(UISpecialFrames, "ForeverGMPanelWindow")   -- Escape closes it
     Style:Paint(f, "window")
     restore()
     f:SetScale(O:Setting("scale") or 1)
@@ -99,7 +99,7 @@ local function build()
 
     local name = text(bar, nil, "windowTitle", C.gold)
     name:SetPoint("TOPLEFT", crest, "TOPRIGHT", 8, -2)
-    name:SetText("Overseer")
+    name:SetText("ForeverGMPanel")
     f.meta = text(bar, 11, "caption", C.textSoft)
     f.meta:SetPoint("TOPLEFT", name, "BOTTOMLEFT", 0, -2)
     f.meta:SetWidth(170)

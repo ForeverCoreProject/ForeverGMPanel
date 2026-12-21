@@ -1,10 +1,10 @@
 ----------------------------------------------------------------------
--- Overseer - the rooms: the window's top bar holds rooms named for tasks, each with its entries down the
+-- ForeverGMPanel - the rooms: the window's top bar holds rooms named for tasks, each with its entries down the
 -- side. An entry opens a screen: `screen` names a custom one (Screens/*), otherwise the entry's catalog
 -- actions are drawn as cards (UI/ActionList.lua). `subject = "player"` adds the player bar on top: the name
 -- typed there fills every action's Player field.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 
 UI.ROOMS = {

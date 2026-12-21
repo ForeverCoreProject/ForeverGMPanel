@@ -1,8 +1,8 @@
 ----------------------------------------------------------------------
--- Overseer - the minimap button: left-click opens the window, right-click shows or hides the GM bar,
+-- ForeverGMPanel - the minimap button: left-click opens the window, right-click shows or hides the GM bar,
 -- drag moves it around the minimap's edge.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 local Style = O.Style
@@ -18,7 +18,7 @@ local function place()
 end
 
 local function build()
-    b = CreateFrame("Button", "OverseerMinimapButton", Minimap)
+    b = CreateFrame("Button", "ForeverGMPanelMinimapButton", Minimap)
     b:SetSize(30, 30)
     b:SetFrameStrata("MEDIUM")
     b:SetFrameLevel(8)
@@ -49,7 +49,7 @@ local function build()
     b:SetScript("OnEnter", function(self)
         ring:SetVertexColor(C.gold.r, C.gold.g, C.gold.b, 1)
         GameTooltip:SetOwner(self, "ANCHOR_LEFT")
-        GameTooltip:AddLine("Overseer", 1, 0.82, 0)
+        GameTooltip:AddLine("ForeverGMPanel", 1, 0.82, 0)
         GameTooltip:AddLine((O.Transport:Describe()), 1, 1, 1, true)
         GameTooltip:AddLine("Click: open  \194\183  Right-click: GM bar  \194\183  Drag: move", 0.8, 0.8, 0.8)
         GameTooltip:Show()

@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - item lookup and gifting.
+-- ForeverGMPanel - item lookup and gifting.
 --
 -- Lookup runs `lookup item <text>` and reads the server's lines, which are
 --     <id> - |cffffffff|Hitem:<id>::...|h[<name>]|h|r      (trinity_string 512, LANG_ITEM_LIST_CHAT)
@@ -10,10 +10,10 @@
 --   bags   `additem to <name> <id> <count>`       the player must be online
 --   mail   `send items <name> "<subject>" "<text>" <id>:<count>`   works offline; arrives in their mailbox
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local Items = O:Module("Items")
 
-Items.recent = {}   -- items gifted this session, newest first (also in OverseerDB.recentItems)
+Items.recent = {}   -- items gifted this session, newest first (also in ForeverGMPanelDB.recentItems)
 
 -- One lookup line -> { id, name } or nil.
 function Items.ParseLine(line)

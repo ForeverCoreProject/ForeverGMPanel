@@ -1,9 +1,8 @@
 ----------------------------------------------------------------------
--- Overseer - colors and fonts.
--- The palette and the font roles are GuildOS's Salão (wood and parchment, bronze and gold), trimmed to the
--- one skin. GuildOS is MIT licensed, (c) 2026 danielcosta42; see LICENSE.
+-- ForeverGMPanel - colors and fonts.
+-- Wood and parchment, bronze and gold. Adapted from third-party MIT code; see NOTICE.md.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 
 local function rgb(r, g, b, a) return { r = r, g = g, b = b, a = a or 1 } end
 local function hex(h, a)

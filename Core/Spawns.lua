@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - finding creatures and objects to spawn, and what they look like.
+-- ForeverGMPanel - finding creatures and objects to spawn, and what they look like.
 --
 -- Lookup runs `lookup creature <text>` / `lookup object <text>` and reads the server's lines
 -- (trinity_string 514 and 516, LANG_CREATURE_ENTRY_LIST_CHAT / LANG_GO_ENTRY_LIST_CHAT):
@@ -8,11 +8,11 @@
 -- A typed number is the entry itself, no round trip.
 --
 -- The preview: a creature is drawn by its entry (PlayerModel:SetCreature; the client asks the server for
--- the creature's display). An object has no such call, so Overseer asks the server once per entry, quietly,
+-- the creature's display). An object has no such call, so ForeverGMPanel asks the server once per entry, quietly,
 -- `gobject info <entry>`, whose "DisplayID: <n>" (trinity_string 5026) is looked up in O.Data.objectModels
 -- (generated from the client's GameObjectDisplayInfo) for the model's FileDataID, drawn with SetModel.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local Spawns = O:Module("Spawns")
 
 Spawns.LINK = { creature = "creature_entry", object = "gameobject_entry" }

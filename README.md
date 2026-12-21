@@ -1,10 +1,10 @@
-# Overseer
+# ForeverGM Panel
 
-Game master tools for TrinityCore servers, built for [ForeverCore](https://github.com/blairham/ForeverCore) and the
-WoW: Forever client (Classic 1.60.1, `## Interface: 16001`). It has the wood, parchment and gold look of
-[GuildOS](https://github.com/danielcosta42/guildos).
+Game master tools for TrinityCore servers, built for [ForeverCore](https://github.com/TrinityForeverCore/ForeverCore)
+and the WoW: Forever client (Classic 1.60.1, `## Interface: 16001`). It replaces both Overseer, which it was called
+up to 0.2.1, and the original ForeverGM Panel by Tempritscher.
 
-**Find the thing, then act on it.** Overseer is organized around what you want to do, not around command names:
+**Find the thing, then act on it.** ForeverGMPanel is organized around what you want to do, not around command names:
 pick a player, an item, a place or a creature, and the actions that make sense for it are right there. Every button
 shows the exact `.command` it sends, so you also learn the commands as you go.
 
@@ -52,34 +52,34 @@ Destructive actions (bans, kicks, resets, deletes, erases, shutdowns, wiping the
 
 ## How it talks to the server
 
-TrinityCore has a command channel for addons built in. Overseer sends each command as an addon message with a
+TrinityCore has a command channel for addons built in. ForeverGMPanel sends each command as an addon message with a
 four-character id, and the server answers with that id: acknowledged, each line of output, then ok or failed. So
 every reply lands under the button that caused it, and the server checks your RBAC permissions exactly as if you
 had typed the command. It needs `AddonChannel = 1` in `worldserver.conf`, which is the default.
 
-At login Overseer pings the server. If nothing answers, it falls back to typing the commands into chat (as a
+At login ForeverGMPanel pings the server. If nothing answers, it falls back to typing the commands into chat (as a
 whisper to yourself, so nothing is said aloud). They still work, but their output is matched by timing.
 
 ## Install
 
-Copy or link this folder into the game's `Interface/AddOns` as `Overseer`:
+Copy or link this folder into the game's `Interface/AddOns` as `ForeverGMPanel`:
 
 ```sh
 make install WOW_ADDONS="/path/to/WoW/_classic_era_/Interface/AddOns"   # a symlink to this checkout
-make package                                                             # or dist/Overseer-<version>.zip
+make package                                                             # or dist/ForeverGMPanel-<version>.zip
 ```
 
-Then `/ov` in game.
+Then `/fgm` in game.
 
 | Command | Does |
 |---|---|
-| `/ov` | open or close the window |
-| `/ov bar` | show or hide the GM bar |
-| `/ov spy [name]` | the player card for a name, or your target |
-| `/ov search <words>` | search the actions |
-| `/ov run <command>` | run any GM command through Overseer |
-| `/ov probe` | test the connection again |
-| `/ov reset` | put the window back in the middle |
+| `/fgm` | open or close the window |
+| `/fgm bar` | show or hide the GM bar |
+| `/fgm spy [name]` | the player card for a name, or your target |
+| `/fgm search <words>` | search the actions |
+| `/fgm run <command>` | run any GM command through ForeverGMPanel |
+| `/fgm probe` | test the connection again |
+| `/fgm reset` | put the window back in the middle |
 
 ## Development
 
@@ -87,7 +87,7 @@ Then `/ov` in game.
 the transport, the catalog, gifting and every screen. Needs `lua` (5.1 or newer). It can't stand in for the game,
 so anything visual still needs a look in the client.
 
-The screenshots in `docs/screenshots/` come from `/ov shots`: in the game, it opens each screen in turn and takes a
+The screenshots in `docs/screenshots/` come from `/fgm shots`: in the game, it opens each screen in turn and takes a
 screenshot of it (PNG, in the game's `Screenshots` folder, in the order it prints). Crop them to the window and
 check them before committing: the player card shows the account's email and last IP.
 
@@ -102,5 +102,5 @@ the code is laid out.
 
 ## License
 
-MIT. The look (art, palette, style code and window layout) comes from GuildOS, MIT, (c) 2026 danielcosta42.
-Fonts are under the SIL Open Font License. See [LICENSE](LICENSE).
+GPL-2.0-or-later ([LICENSE](LICENSE)). Versions up to 0.2.1, released as Overseer, were MIT. Third-party art,
+code and fonts, and their licenses, are listed in [NOTICE.md](NOTICE.md).

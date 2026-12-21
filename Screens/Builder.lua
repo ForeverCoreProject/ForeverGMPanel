@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - Builder > Find a creature / Find an object: search, see it, place it.
+-- ForeverGMPanel - Builder > Find a creature / Find an object: search, see it, place it.
 --
 --   left    a search (name, or the entry number), then the results. Before a search, your favorites of
 --           that kind.
@@ -10,7 +10,7 @@
 -- The room entry says which: `kind = "creature"` or `"object"`. Opened with a record ({ id, name }), that
 -- one is selected (a favorite's Show button does this).
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 local Spawns = O.Spawns

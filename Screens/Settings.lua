@@ -1,7 +1,7 @@
 ----------------------------------------------------------------------
--- Overseer - Settings.
+-- ForeverGMPanel - Settings.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 
@@ -43,7 +43,7 @@ UI:Screen("settings", { Build = function(parent)
         O:Setting("transport"), function(v) O:SetSetting("transport", v); O.Transport:Probe(true) end)
     row("Connection", "Automatic tries TrinityCore's addon channel and falls back to typing commands into chat.", transport)
 
-    row("Show the GM bar", "The small bar of toggles for use while playing. /ov bar also shows and hides it.",
+    row("Show the GM bar", "The small bar of toggles for use while playing. /fgm bar also shows and hides it.",
         yesno(function() return O.db.bar.shown end, function(v) O.Bar:SetShown(v) end))
 
     row("Show the minimap button", nil,
@@ -58,7 +58,7 @@ UI:Screen("settings", { Build = function(parent)
 
     local ver = UI:Text(body, 11, "caption", C.paperSoft)
     ver:SetPoint("BOTTOMLEFT", 0, 0)
-    ver:SetText("Overseer " .. O.VERSION .. "  \194\183  look and feel from GuildOS by Chehul (MIT)")
+    ver:SetText("ForeverGM Panel " .. O.VERSION .. "  \194\183  GPL-2.0-or-later")
 
     function s:OnOpen() for _, fn in ipairs(self.refresh or {}) do fn() end end
     return s

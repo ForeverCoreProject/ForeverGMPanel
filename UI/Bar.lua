@@ -1,10 +1,10 @@
 ----------------------------------------------------------------------
--- Overseer - the GM bar: a small draggable strip for use while playing.
+-- ForeverGMPanel - the GM bar: a small draggable strip for use while playing.
 --   [O]  GM  Vis  Fly  God  |  Speed 1 3 10  |  Who?  Gift
 -- Toggles light up when on; dim while unknown. Who? opens the player card for your target, Gift the gift
--- screen. Drag the bar by any part of it; right-click the crest to hide it (/ov bar brings it back).
+-- screen. Drag the bar by any part of it; right-click the crest to hide it (/fgm bar brings it back).
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 local Style = O.Style
@@ -20,13 +20,13 @@ local TOGGLES = {
 }
 
 local function build()
-    f = CreateFrame("Frame", "OverseerBar", UIParent)
+    f = CreateFrame("Frame", "ForeverGMPanelBar", UIParent)
     f:SetSize(10, 34)
     f:SetFrameStrata("MEDIUM")
     f:SetMovable(true)
     f:SetClampedToScreen(true)
     f:EnableMouse(true)
-    -- Overseer saves the position itself; the client's own layout cache would fight it.
+    -- ForeverGMPanel saves the position itself; the client's own layout cache would fight it.
     if f.SetDontSavePosition then f:SetDontSavePosition(true) end
     Style:Paint(f, "window")
 
@@ -60,7 +60,7 @@ local function build()
     crest:SetScript("OnClick", function(_, btn)
         if btn == "RightButton" then Bar:SetShown(false) else O.Window:Toggle() end
     end)
-    UI:Tooltip(crest, "Overseer", { "Click: open the window", "Drag anywhere on the bar: move it", "Right-click: hide the bar (/ov bar)" })
+    UI:Tooltip(crest, "ForeverGMPanel", { "Click: open the window", "Drag anywhere on the bar: move it", "Right-click: hide the bar (/fgm bar)" })
 
     local x = 38
     local function add(b, gap)

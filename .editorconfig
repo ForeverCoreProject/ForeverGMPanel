@@ -9,7 +9,7 @@ trim_trailing_whitespace = true
 indent_style = space
 indent_size = 2
 
-# Lua: four spaces, as GuildOS (where the look came from) writes it.
+# Lua: four spaces.
 [*.lua]
 indent_size = 4
 

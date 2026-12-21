@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - catalog actions drawn as cards.
+-- ForeverGMPanel - catalog actions drawn as cards.
 --
 -- A card: the action's name, a line on what it does and what it works on, its fields, a Run button, the
 -- exact command it will send (so the interface teaches the commands), and the server's answer underneath.
@@ -8,7 +8,7 @@
 --   * a destructive action asks first, naming the command
 --   * on a screen with a subject bar (players), every Player field takes the name typed there
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 
@@ -329,7 +329,7 @@ function UI:ActionList(parent, opts)
         self.scroll:SetContentHeight(y + (#self.order == 0 and 30 or 0))
     end
 
-    -- Toggles show the state Overseer last set.
+    -- Toggles show the state ForeverGMPanel last set.
     local function paintToggles()
         for _, card in pairs(list.cards) do
             if card.toggle then

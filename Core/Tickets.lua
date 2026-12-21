@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - tickets: bug, complaint and suggestion tickets (TrinityCore's SupportMgr, cs_ticket.cpp).
+-- ForeverGMPanel - tickets: bug, complaint and suggestion tickets (TrinityCore's SupportMgr, cs_ticket.cpp).
 --
 -- The server's lines (trinity_string 2017-2025, read from ForeverCore's world database), colors removed:
 --   list   Ticket: 5. Created by: Thrall Created: 3m 12s ago Assigned to: Jaina
@@ -12,7 +12,7 @@
 -- New tickets are not announced: the lists are polled while connected through the addon channel (polling
 -- over chat would print every list into the chat frame).
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local Tickets = O:Module("Tickets")
 
 Tickets.TYPES = { "bug", "complaint", "suggestion" }

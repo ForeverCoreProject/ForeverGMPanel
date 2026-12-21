@@ -1,11 +1,11 @@
 ----------------------------------------------------------------------
--- Overseer - the picker: choose a spell, skill, profession or enchant from a list instead of typing its id.
+-- ForeverGMPanel - the picker: choose a spell, skill, profession or enchant from a list instead of typing its id.
 --
 -- One window, shared, over everything: a title, the class (spells only, starting on your target's class or
 -- yours), a filter box, and the rows (name, level or group, id). A click puts the row's value in the field
 -- that opened it and closes the picker. Rows come from O.Picks (generated data, Data/*.lua).
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 local Picks = O.Picks
@@ -16,7 +16,7 @@ local TITLE = { spell = "Pick a spell", skill = "Pick a skill", profession = "Pi
 local p    -- the window, built on first use
 
 local function build()
-    p = CreateFrame("Frame", "OverseerPicker", UIParent)
+    p = CreateFrame("Frame", "ForeverGMPanelPicker", UIParent)
     p:SetSize(560, 460)
     p:SetPoint("CENTER")
     p:SetFrameStrata("DIALOG")
@@ -26,7 +26,7 @@ local function build()
     p:RegisterForDrag("LeftButton")
     p:SetScript("OnDragStart", p.StartMoving)
     p:SetScript("OnDragStop", p.StopMovingOrSizing)
-    table.insert(UISpecialFrames, "OverseerPicker")   -- Escape closes it
+    table.insert(UISpecialFrames, "ForeverGMPanelPicker")   -- Escape closes it
     p.bg = UI:Panel(p, "panel")
     p.bg:SetAllPoints()
     p.rows = {}

@@ -1,12 +1,12 @@
 ----------------------------------------------------------------------
--- Overseer - favorites: players, items, creatures, objects and places you come back to.
+-- ForeverGMPanel - favorites: players, items, creatures, objects and places you come back to.
 --
--- Kept in OverseerDB.favorites[kind] as a list in the order starred: { id = ..., name = ... }. A player's
+-- Kept in ForeverGMPanelDB.favorites[kind] as a list in the order starred: { id = ..., name = ... }. A player's
 -- and a place's id is its name; an item's, creature's and object's is its entry. A place saved with
 -- `tele add <name>` is starred when the server says ok, and unstarred by `tele del <name>`, whichever screen
 -- (or the Console) ran it. The old `favorites.tele` list, which nothing filled, is folded into `place`.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local Fav = O:Module("Favorites")
 
 Fav.KINDS = { "player", "item", "creature", "object", "place" }

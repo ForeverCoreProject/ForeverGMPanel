@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - Items > Gift an item: find any item or item set, preview it, give it to anyone.
+-- ForeverGMPanel - Items > Gift an item: find any item or item set, preview it, give it to anyone.
 --
 --   left    a search (Items or Sets), then the results: icon, name in its quality color, id. Before a
 --           search, the items gifted lately. Click one to preview it, shift-click to link it in chat.
@@ -7,7 +7,7 @@
 --           the gift: who (a name, Me, Target), how many, into their bags or by mail.
 -- A number or a shift-clicked link in the search box is that item directly, no server round trip.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 local Items = O.Items
@@ -188,7 +188,7 @@ UI:Screen("gift", { Build = function(parent)
     -- strata, so an inline one escaped the panel, covered the form and stayed up for as long as the item
     -- was selected. A scanner that is never anchored reads the lines; they go in a scroll area right of the
     -- model and above the form. The screen shows no floating tooltip at all: the panel is the preview.
-    local scan = CreateFrame("GameTooltip", "OverseerGiftScanner", UIParent, "GameTooltipTemplate")
+    local scan = CreateFrame("GameTooltip", "ForeverGMPanelGiftScanner", UIParent, "GameTooltipTemplate")
     local tipBox, tipChild = UI:Scroll(right)
     tipBox:Hide()
     s.scan, s.tipBox, s.tipLines = scan, tipBox, {}
@@ -200,7 +200,7 @@ UI:Screen("gift", { Build = function(parent)
         scan:SetHyperlink("item:" .. id)
         local lines = {}
         for i = 1, scan:NumLines() or 0 do
-            local l, r = _G["OverseerGiftScannerTextLeft" .. i], _G["OverseerGiftScannerTextRight" .. i]
+            local l, r = _G["ForeverGMPanelGiftScannerTextLeft" .. i], _G["ForeverGMPanelGiftScannerTextRight" .. i]
             local lt = l and l:GetText()
             local rt = r and r:IsShown() and r:GetText()
             if (lt and lt ~= "") or (rt and rt ~= "") then

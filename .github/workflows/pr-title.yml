@@ -50,7 +50,7 @@ jobs:
             exit 0
           fi
           if ! printf '%s' "$TITLE" | grep -Eq "$CONVENTIONAL"; then
-            echo "::error::the title must be a Conventional Commit: 'feat(scope): …' (minor), 'fix: …' (patch), 'feat!: …' (breaking), or docs/ci/build/refactor/test/chore/style for a change nobody using Overseer can see. See AGENTS.md."
+            echo "::error::the title must be a Conventional Commit: 'feat(scope): …' (minor), 'fix: …' (patch), 'feat!: …' (breaking), or docs/ci/build/refactor/test/chore/style for a change nobody using ForeverGMPanel can see. See AGENTS.md."
             exit 1
           fi
 

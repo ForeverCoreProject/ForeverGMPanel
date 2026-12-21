@@ -1,9 +1,9 @@
 ----------------------------------------------------------------------
--- Overseer - the look: art laid out as nine-slice boxes, three-slice bars and single textures, tinted with
--- SetVertexColor. Adapted from GuildOS's Core/Style.lua (MIT, (c) 2026 danielcosta42; see LICENSE), with its
--- skins removed: Overseer draws the Salão only.
+-- ForeverGMPanel - the look: art laid out as nine-slice boxes, three-slice bars and single textures, tinted with
+-- SetVertexColor. Adapted from third-party MIT code (see NOTICE.md),
+-- with one skin only.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local Style = {}
 O.Style = Style
 

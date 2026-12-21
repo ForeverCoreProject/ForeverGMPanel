@@ -14,9 +14,22 @@ local function sentSince(n, text)
     for i = n + 1, #W.sent do if W.sent[i].text:find(text, 1, true) then return true end end
     return false
 end
-local O = Overseer
-W.fire("ADDON_LOADED", "Overseer")
+local O = ForeverGMPanel
+W.fire("ADDON_LOADED", "ForeverGMPanel")
 check(O.started, "boot ran")
+
+-- Saved variables: the original ForeverGM Panel's data, under the same name, is replaced, not merged into
+do
+    local db, saved = O.db, ForeverGMPanelDB
+    ForeverGMPanelDB = { settings = "theirs", minimapPos = 12 }
+    O:InitDB()
+    eq(ForeverGMPanelDB.format, O.DB_FORMAT, "foreign saved data is replaced")
+    check(type(O.db.settings) == "table" and ForeverGMPanelDB.minimapPos == nil, "foreign saved data is not merged in")
+    ForeverGMPanelDB.settings.scale = 2
+    O:InitDB()
+    eq(O.db.settings.scale, 2, "our own saved data is kept")
+    ForeverGMPanelDB, O.db = saved, db
+end
 eq(W.prefix, "TrinityCore", "the addon channel prefix is registered")
 for _, msg in ipairs(W.printed) do check(not msg:find("could not start"), "every module started: " .. msg) end
 
@@ -398,7 +411,7 @@ eq(FV:Toggle("creature", { id = 68 }), false, "toggling a starred creature unsta
 eq(#FV:Search("thunder"), 1, "search finds a favorite by name")
 eq(#FV:Search("19019"), 1, "and by id")
 eq(#FV:Search("thunder jaina"), 0, "search needs every word")
-check(O.db.favorites.item[1].id == 19019, "favorites are saved in OverseerDB")
+check(O.db.favorites.item[1].id == 19019, "favorites are saved in ForeverGMPanelDB")
 -- The old place list is folded in; `tele add` and `tele del` that worked star and unstar a place.
 O.db.favorites.tele = { "GMIsland", { name = "Old Ironforge" } }
 FV:Migrate()
@@ -567,7 +580,7 @@ local learnCard = charList.cards["pl.learn"]
 local lb = pickBlock(learnCard, "spell")
 check(lb and lb.pick, "Teach spell has a Pick button")
 lb.pick:GetScript("OnClick")()
-local picker = OverseerPicker
+local picker = ForeverGMPanelPicker
 check(picker and picker:IsShown() and picker.kind == "spell", "it opens the spell picker")
 picker.class:SetValue(8)
 picker.filter:SetText("frostbolt")
@@ -824,7 +837,7 @@ tl:ShowResult(tcard, { status = "ok", cmd = "lookup tele storm", lines = { "|cff
 check(not tcard.out:GetText():find("|cffffffff", 1, true), "a card's output has no white left in it")
 
 ------------------------------------------------------------------ chat mode: one command at a time
--- The Forever client drops addon whispers, so in practice Overseer runs over chat. A ticket refresh sends three
+-- The Forever client drops addon whispers, so in practice ForeverGMPanel runs over chat. A ticket refresh sends three
 -- lists; over chat only timing ties output to a command, so they must go one at a time.
 T:SetMode("chat", nil)
 W.advance(5)
@@ -856,7 +869,7 @@ check(not filter(nil, "CHAT_MSG_SYSTEM", "You are at Stormwind"), "a command run
 W.advance(T.CHAT_WINDOW + 0.1)
 
 ------------------------------------------------------------------ the GM bar moves by any part of it
-local bar = OverseerBar
+local bar = ForeverGMPanelBar
 check(bar and bar:IsShown(), "the GM bar is shown by default")
 local dragBg = bar.__scripts.OnDragStart and bar.__scripts.OnDragStop
 check(dragBg ~= nil, "the bar's background starts a drag")

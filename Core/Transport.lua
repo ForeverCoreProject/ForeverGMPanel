@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - talking to the server.
+-- ForeverGMPanel - talking to the server.
 --
 -- TrinityCore has a command channel for addons built in (AddonChannelCommandHandler, Chat.cpp): an addon
 -- message on prefix "TrinityCore" whose text is
@@ -12,7 +12,7 @@
 -- <echo> is four characters chosen by the client, so every reply is matched to the request that caused it.
 -- It needs `AddonChannel = 1` in worldserver.conf, the default.
 --
--- At login Overseer pings on each way an addon message can leave the client (a whisper to yourself, then
+-- At login ForeverGMPanel pings on each way an addon message can leave the client (a whisper to yourself, then
 -- guild, party, raid) and keeps the first the server answers. If none answers, it falls back to typing
 -- ".command" into chat and attributing the system messages that follow; output is then best-effort.
 --
@@ -21,7 +21,7 @@
 -- whispered replies (both found by the ForeverBots add-on on build 70658). So chat is the normal path there,
 -- and chat-mode commands run strictly one at a time so each one's output is its own.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local T = O:Module("Transport")
 
 T.PREFIX     = "TrinityCore"
@@ -281,7 +281,7 @@ local function tryNext()
         probe = nil
         if O:Setting("transport") == "addon" then
             T:SetMode("unknown", nil)
-            O:Print("The server did not answer on the addon channel. Check AddonChannel = 1 in worldserver.conf, then /ov probe.")
+            O:Print("The server did not answer on the addon channel. Check AddonChannel = 1 in worldserver.conf, then /fgm probe.")
         else
             T:SetMode("chat", nil)
         end

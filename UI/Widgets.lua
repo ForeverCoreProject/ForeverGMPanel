@@ -1,8 +1,8 @@
 ----------------------------------------------------------------------
--- Overseer - the widget kit: text, buttons, fields, cards, lists, segmented choices, the confirm dialog.
+-- ForeverGMPanel - the widget kit: text, buttons, fields, cards, lists, segmented choices, the confirm dialog.
 -- Everything draws with Core/Style.lua's art in the Salão palette.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local C = O.Colors
 local Style = O.Style
 local UI = {}
@@ -375,7 +375,7 @@ end
 ----------------------------------------------------------------------
 -- Confirm: a dialog that names the exact command before it runs.
 ----------------------------------------------------------------------
-StaticPopupDialogs.OVERSEER_CONFIRM = {
+StaticPopupDialogs.FOREVERGMPANEL_CONFIRM = {
     text = "%s",
     button1 = YES or "Yes",
     button2 = CANCEL or "Cancel",
@@ -384,12 +384,12 @@ StaticPopupDialogs.OVERSEER_CONFIRM = {
 }
 
 function UI:Confirm(text, run)
-    local dialog = StaticPopup_Show("OVERSEER_CONFIRM", text)
+    local dialog = StaticPopup_Show("FOREVERGMPANEL_CONFIRM", text)
     if dialog then dialog.data = { run = run } end
 end
 
 ----------------------------------------------------------------------
--- Shift-clicking an item (or spell) link while an Overseer field has focus puts the link in that field.
+-- Shift-clicking an item (or spell) link while an ForeverGMPanel field has focus puts the link in that field.
 ----------------------------------------------------------------------
 if hooksecurefunc and ChatEdit_InsertLink then
     hooksecurefunc("ChatEdit_InsertLink", function(link)

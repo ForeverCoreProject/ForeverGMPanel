@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - Desk > Tickets.
+-- ForeverGMPanel - Desk > Tickets.
 --   top     which tickets (all, bugs, complaints, suggestions), hide tickets other GMs have, refresh
 --   left    the list: unread tickets bright with a gold mark, read ones dimmed, yours in green; click a
 --           column's name to sort by it (again to reverse)
@@ -7,7 +7,7 @@
 --           assign to me / to someone, unassign, comment, close, and the player's card, go to, summon,
 --           whisper. Opening a ticket marks it read.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 local Tickets = O.Tickets

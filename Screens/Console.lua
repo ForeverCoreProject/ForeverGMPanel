@@ -1,9 +1,9 @@
 ----------------------------------------------------------------------
--- Overseer - Console: every command Overseer has run, with its full output, and a box to run any
+-- ForeverGMPanel - Console: every command ForeverGMPanel has run, with its full output, and a box to run any
 -- command at all (the catalog covers the common ones; this covers the other several hundred).
 -- Up and Down in the box walk back through what you typed. Click an entry to put its command back in.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 

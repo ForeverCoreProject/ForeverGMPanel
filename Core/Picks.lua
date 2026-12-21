@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - what the pickers offer, from the generated data (Data/*.lua, tools/gendata.py).
+-- ForeverGMPanel - what the pickers offer, from the generated data (Data/*.lua, tools/gendata.py).
 --
 --   spell       a class's trainer spells (O.Data.classSpells), by level; fills the spell id
 --   skill       every skill line worth setting (O.Data.skills), in groups; fills the skill id
@@ -9,7 +9,7 @@
 --               recipe goes on; fills the SpellItemEnchantment id `item enchant` takes
 -- A catalog field asks for one with `picker = "spell"|"skill"|"profession"|"enchant"` (UI/Picker.lua draws it).
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local Picks = O:Module("Picks")
 
 local function words(text)

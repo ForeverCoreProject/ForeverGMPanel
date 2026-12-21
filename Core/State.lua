@@ -1,9 +1,9 @@
 ----------------------------------------------------------------------
--- Overseer - what we know of the GM's own state (GM mode, visible, fly, ...).
--- The server has no "tell me my toggles" command, so this is what Overseer last set successfully. Unknown
+-- ForeverGMPanel - what we know of the GM's own state (GM mode, visible, fly, ...).
+-- The server has no "tell me my toggles" command, so this is what ForeverGMPanel last set successfully. Unknown
 -- until set; the GM bar shows unknown toggles dimmed. A server-side bridge can fill it properly later.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local State = O:Module("State")
 
 -- action id -> state key

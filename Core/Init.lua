@@ -1,13 +1,13 @@
 ----------------------------------------------------------------------
--- Overseer - the namespace, events, a small message bus, saved variables and the slash command.
--- Loaded first: every other file reads `Overseer` from here.
+-- ForeverGMPanel - the namespace, events, a small message bus, saved variables and the slash command.
+-- Loaded first: every other file reads `ForeverGMPanel` from here.
 ----------------------------------------------------------------------
-Overseer = Overseer or {}
-local O = Overseer
+ForeverGMPanel = ForeverGMPanel or {}
+local O = ForeverGMPanel
 
-O.NAME    = "Overseer"
+O.NAME    = "ForeverGM Panel"
 O.VERSION = "0.0.0-dev"
-O.MEDIA   = "Interface\\AddOns\\Overseer\\Media\\"
+O.MEDIA   = "Interface\\AddOns\\ForeverGMPanel\\Media\\"
 
 ----------------------------------------------------------------------
 -- Game events: O:On(event, fn) registers fn(event, ...) for a game event.
@@ -58,7 +58,7 @@ end
 ----------------------------------------------------------------------
 function O:Print(msg)
     local frame = DEFAULT_CHAT_FRAME
-    if frame then frame:AddMessage("|cffffd100Overseer|r: " .. tostring(msg)) end
+    if frame then frame:AddMessage("|cffffd100ForeverGM Panel|r: " .. tostring(msg)) end
 end
 
 ----------------------------------------------------------------------
@@ -91,10 +91,16 @@ local function merge(into, from)
     end
 end
 
+-- The original ForeverGM Panel (Tempritscher's) saved its own layout under the same name, in the same file. Anything
+-- without our format mark is that, or nothing: start fresh rather than merge into it.
+O.DB_FORMAT = 2
+
 function O:InitDB()
-    if type(OverseerDB) ~= "table" then OverseerDB = {} end
-    merge(OverseerDB, self.DEFAULTS)
-    self.db = OverseerDB
+    if type(ForeverGMPanelDB) ~= "table" or ForeverGMPanelDB.format ~= self.DB_FORMAT then
+        ForeverGMPanelDB = { format = self.DB_FORMAT }
+    end
+    merge(ForeverGMPanelDB, self.DEFAULTS)
+    self.db = ForeverGMPanelDB
     return self.db
 end
 
@@ -119,18 +125,18 @@ function O:Module(name, mod)
 end
 
 ----------------------------------------------------------------------
--- Slash: /overseer and /ov.
---   /ov              open or close the window
---   /ov bar          show or hide the GM bar
---   /ov run <cmd>    run a GM command through Overseer (no leading dot needed)
---   /ov spy [name]   open the player card for name (or your target)
---   /ov reset        put the window back in the middle of the screen
---   /ov probe        test the connection to the server again
---   /ov shots        open each screen in turn and take a screenshot of it (for the README)
+-- Slash: /fgm and /forevergm.
+--   /fgm              open or close the window
+--   /fgm bar          show or hide the GM bar
+--   /fgm run <cmd>    run a GM command through ForeverGMPanel (no leading dot needed)
+--   /fgm spy [name]   open the player card for name (or your target)
+--   /fgm reset        put the window back in the middle of the screen
+--   /fgm probe        test the connection to the server again
+--   /fgm shots        open each screen in turn and take a screenshot of it (for the README)
 ----------------------------------------------------------------------
-SLASH_OVERSEER1 = "/overseer"
-SLASH_OVERSEER2 = "/ov"
-SlashCmdList.OVERSEER = function(input)
+SLASH_FOREVERGMPANEL1 = "/fgm"
+SLASH_FOREVERGMPANEL2 = "/forevergm"
+SlashCmdList.FOREVERGMPANEL = function(input)
     input = input and input:match("^%s*(.-)%s*$") or ""
     local verb, rest = input:match("^(%S+)%s*(.*)$")
     verb = verb and verb:lower()
@@ -151,6 +157,6 @@ SlashCmdList.OVERSEER = function(input)
     elseif verb == "search" then
         if O.Window then O.Window:OpenSearch(rest) end
     else
-        O:Print("/ov - open or close  |  /ov bar  |  /ov run <command>  |  /ov spy [name]  |  /ov search <text>  |  /ov reset  |  /ov probe  |  /ov shots")
+        O:Print("/fgm - open or close  |  /fgm bar  |  /fgm run <command>  |  /fgm spy [name]  |  /fgm search <text>  |  /fgm reset  |  /fgm probe  |  /fgm shots")
     end
 end

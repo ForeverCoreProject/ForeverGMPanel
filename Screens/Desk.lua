@@ -1,11 +1,11 @@
 ----------------------------------------------------------------------
--- Overseer - Desk > Overview: the home screen.
---   Connection    how Overseer reaches the server, and a button to test again
+-- ForeverGMPanel - Desk > Overview: the home screen.
+--   Connection    how ForeverGMPanel reaches the server, and a button to test again
 --   Quick toggles GM mode, visible, fly, god, whispers: on/off with the state last set
 --   Shortcuts     the screens used most
 --   Recent        the last commands and how they ended
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 
@@ -111,7 +111,7 @@ UI:Screen("desk", { Build = function(parent)
                 local ink, word = UI:StatusInk(req.status)
                 fs:SetText(UI:ForPaper(string.format("%s%s|r  %s  .%s", O:ColorCode(ink), word, req.time or "", req.cmd)))
             else
-                fs:SetText(i == 1 and "Nothing yet. Every command Overseer runs shows here and in the Console." or "")
+                fs:SetText(i == 1 and "Nothing yet. Every command ForeverGMPanel runs shows here and in the Console." or "")
             end
         end
     end

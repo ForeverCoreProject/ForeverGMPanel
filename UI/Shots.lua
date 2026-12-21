@@ -1,9 +1,9 @@
 ----------------------------------------------------------------------
--- Overseer - the screenshot tour: `/ov shots` opens each screen worth showing in turn and takes a game
+-- ForeverGMPanel - the screenshot tour: `/fgm shots` opens each screen worth showing in turn and takes a game
 -- screenshot of it, for the README. The files land in the game's Screenshots folder in tour order, as PNG;
 -- the screenshot format is put back afterwards. Nothing here runs unless the command is typed.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 
 local S = O:Module("Shots")
 

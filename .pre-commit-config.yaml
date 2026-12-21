@@ -1,4 +1,4 @@
-# Pre-commit configuration for Overseer (a Lua WoW addon, so the Go hooks of the baseline do not apply).
+# Pre-commit configuration for ForeverGMPanel (a Lua WoW addon, so the Go hooks of the baseline do not apply).
 # Install: pre-commit install
 repos:
   - repo: https://github.com/pre-commit/pre-commit-hooks

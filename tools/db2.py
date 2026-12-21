@@ -1,6 +1,6 @@
 """A small reader for the client's WDC5 DB2 files (the WoW: Forever client, 1.60.1).
 
-Only what Overseer's data generator needs: plain (non-sparse) tables, every field storage kind, the id list,
+Only what ForeverGMPanel's data generator needs: plain (non-sparse) tables, every field storage kind, the id list,
 the copy table, the relationship map and inline strings. Encrypted sections that the extract left zero-filled are skipped.
 Layout per wowdev.wiki/DB2 (WDC3, which WDC5 extends with a 128-byte schema string after the version).
 """

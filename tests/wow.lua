@@ -1,6 +1,6 @@
--- A headless stand-in for the WoW client API: enough to load every Overseer file in TOC order, fire the
+-- A headless stand-in for the WoW client API: enough to load every ForeverGMPanel file in TOC order, fire the
 -- real events and drive the transport and the screens. Frames are permissive mocks: unknown methods do
--- nothing, so this catches Overseer's own mistakes (nil locals, bad catalog data, wrong module wiring),
+-- nothing, so this catches ForeverGMPanel's own mistakes (nil locals, bad catalog data, wrong module wiring),
 -- not misuse of the real widget API. That still needs the game.
 local M = { sent = {}, chat = {}, now = 100, timers = {}, events = {}, frames = {}, printed = {} }
 
@@ -78,7 +78,7 @@ local methods = {
     SetModel = function(self, file) self.__model, self.__creature, self.__display = file, nil, nil end,
     ClearModel = function(self) self.__model, self.__creature, self.__display = nil, nil, nil end,
 }
--- WoW's widget methods are capitalised; Overseer's own fields are not. Only a missing method is a no-op,
+-- WoW's widget methods are capitalised; ForeverGMPanel's own fields are not. Only a missing method is a no-op,
 -- so a field the addon never set reads as nil, as on a real frame.
 frameMT.__index = function(_, k)
     if methods[k] then return methods[k] end
@@ -167,12 +167,12 @@ end
 function M.reply(text) M.fire("CHAT_MSG_ADDON", "TrinityCore", text, "WHISPER", "Gamemaster") end
 
 function M.load(root)
-    local toc = io.open(root .. "/Overseer.toc"):read("*a")
+    local toc = io.open(root .. "/ForeverGMPanel.toc"):read("*a")
     for line in toc:gmatch("[^\n]+") do
         if not line:match("^%s*#") and line:match("%.lua%s*$") then
             local path = root .. "/" .. line:gsub("\\", "/"):gsub("%s+$", "")
             local chunk = assert(loadfile(path))
-            chunk("Overseer", {})
+            chunk("ForeverGMPanel", {})
         end
     end
 end

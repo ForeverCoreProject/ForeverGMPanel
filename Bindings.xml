@@ -1,5 +1,5 @@
 <Bindings>
-  <Binding name="OVERSEER_TOGGLE" header="OVERSEER" category="ADDONS">
-    Overseer.Window:Toggle()
+  <Binding name="FOREVERGMPANEL_TOGGLE" header="FOREVERGMPANEL" category="ADDONS">
+    ForeverGMPanel.Window:Toggle()
   </Binding>
 </Bindings>

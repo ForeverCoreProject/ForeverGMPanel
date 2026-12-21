@@ -1,11 +1,11 @@
 ## Interface: 16001
-## Title: |cffFFD700Overseer|r |cff888888GM Tools|r
+## Title: |cffFFD700ForeverGM Panel|r |cff888888GM Tools|r
 ## Notes: A GM control panel for WoW Forever: find a player, item, creature or place and act on it in one click, no .commands to memorize.
 ## Author: blairham
 ## Version: 0.0.0-dev
-## SavedVariables: OverseerDB
+## SavedVariables: ForeverGMPanelDB
 ## DefaultState: enabled
-## X-License: MIT
+## X-License: GPL-2.0-or-later
 
 # Core: namespace, look, transport, the command catalog
 Core\Init.lua

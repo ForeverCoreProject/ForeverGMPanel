@@ -1,12 +1,12 @@
 ----------------------------------------------------------------------
--- Overseer - Favorites: the players, items, creatures, objects and places you starred, in each room that
+-- ForeverGMPanel - Favorites: the players, items, creatures, objects and places you starred, in each room that
 -- deals with them (a room entry names its kinds: `kinds = { "player" }`), and all of them on the Desk.
 --
 -- A row: the name, what it is, its id, the thing you'd do with it (open the player card, gift the item,
 -- show the creature or object, teleport to the place) and Remove. The box on top stars something by name
 -- or id without going looking for it first.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local UI = O.UI
 local C = O.Colors
 local Fav = O.Favorites

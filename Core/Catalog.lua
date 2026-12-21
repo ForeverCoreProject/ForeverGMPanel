@@ -1,5 +1,5 @@
 ----------------------------------------------------------------------
--- Overseer - the catalog: every action the interface offers, as data.
+-- ForeverGMPanel - the catalog: every action the interface offers, as data.
 --
 -- An action:
 --   id       unique, "room.thing"
@@ -16,7 +16,7 @@
 -- Commands and argument orders are checked against ForeverCore's src/server/scripts/Commands/cs_*.cpp (and the
 -- custom scripts under src/server/scripts/Custom, where a row says so).
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local Catalog = O:Module("Catalog")
 
 local P_OPT  = { key = "name", label = "Player", type = "player", optional = true, placeholder = "Name, or empty for your target" }

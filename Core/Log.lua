@@ -1,9 +1,9 @@
 ----------------------------------------------------------------------
--- Overseer - the command log: every command run through Overseer, what it said and how it ended.
--- Kept in OverseerDB.log (newest last), capped at settings.logMax. The request table itself is the entry
+-- ForeverGMPanel - the command log: every command run through ForeverGMPanel, what it said and how it ended.
+-- Kept in ForeverGMPanelDB.log (newest last), capped at settings.logMax. The request table itself is the entry
 -- while the session lasts; what is saved is a plain copy.
 ----------------------------------------------------------------------
-local O = Overseer
+local O = ForeverGMPanel
 local Log = O:Module("Log")
 
 Log.session = {}   -- this session's requests, newest last

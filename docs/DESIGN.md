@@ -1,7 +1,7 @@
-# Overseer — design
+# ForeverGMPanel — design
 
 A GM addon for ForeverCore (TrinityCore fork, WoW: Forever client 1.60.1, `## Interface: 16001`),
-with GuildOS's look and feel (wood / parchment / gold, rooms across the top, search bar, compact bar).
+in wood / parchment / gold, with rooms across the top, a search bar and a compact bar. It was called Overseer up to 0.2.1.
 
 Status: **phase 1 built** (2026-12-12): the window, rooms, catalog-driven action cards, Desk, Console, Search,
 Settings, the GM bar, the minimap button, and **Items > Gift an item** (lookup, preview, gift to anyone by bags or
@@ -11,8 +11,7 @@ mail, item sets). See *Built so far* at the end.
 
 | Source | License | Use it for |
 |---|---|---|
-| [GuildOS](https://github.com/danielcosta42/guildos) 2.16.6 | MIT (© 2026 danielcosta42) | Copy the UI framework: `UI/Window.lua`, `Rooms.lua`, `Kit.lua`, `Layout.lua`, `Spacing.lua`, `SearchView.lua`, `Minimap.lua`, `Media/` art + fonts, `Locales/` pattern. Keep its LICENSE notice in ours. Already runs on the Forever client. |
-| `GMGenie` (local checkout) | GPLv3 | **Feature spec**: we rebuild everything it does (see *GMGenie parity* below), in our own code. GPL covers its code, not its features; no GMGenie source, XML or textures are copied, so the addon can stay MIT. |
+| `GMGenie` (local checkout) | GPLv3 | **Feature spec**: we rebuild everything it does (see *GMGenie parity* below), in our own code. It is GPLv3-only and the addon is GPL-2.0-or-later, so its code is not copied. |
 | ForeverCore `src/server/scripts/Commands/cs_*.cpp` | GPL-2.0 | The capability list: ~700 commands in 44 groups. The authoritative "what can a GM do". |
 
 ## Core idea: pick the thing, then the action
@@ -41,7 +40,7 @@ Subjects and their cards:
 
 ## Rooms (top navigation)
 
-Rooms are tasks. Each room has its entries down the side, as in GuildOS.
+Rooms are tasks. Each room has its entries down the side.
 
 1. **Desk** (the home screen): open tickets (unread first), online players, my GM state, server uptime / players /
    MOTD, recent command log.
@@ -60,16 +59,16 @@ Rooms are tasks. Each room has its entries down the side, as in GuildOS.
    closed mode, log level, saves.
 9. **Bots** (ForeverCore's PlayerbotV2): fleet reports, world bot population, log in / out, summon and level the
    fleet, delete a bot or wipe the fleet. The `.playerbot` and `.bot` commands, checked against
-   `src/modules/PlayerbotV2/Commands/cs_playerbot_v2.cpp`. Added for parity with ForeverGMPanel (a feature list
-   only, nothing copied: it carries no license).
+   `src/modules/PlayerbotV2/Commands/cs_playerbot_v2.cpp`. Added for parity with Tempritscher's original
+   ForeverGM Panel, which this addon replaces (GPL-2.0-or-later, so its code may be ported).
 10. **Dev** (hidden unless turned on): debug, mmaps, scenes, sound / movie, packet-ish tools.
 
 ## Always on hand
 
-- **Search bar** (GuildOS's SearchView): one box over items, creatures, objects, spells, quests, tele locations,
+- **Search bar** (the search view): one box over items, creatures, objects, spells, quests, tele locations,
   players, *and the actions themselves* ("ban", "fly", "reload loot"). Typing an action name jumps to it.
 - **Compact GM bar** for play: GM on/off, visible, fly, god, speed slider, `.tele` back / recall,
-  "target card". Draggable, like GuildOS's compact bar.
+  "target card". Draggable.
 - **Command log**: every command run, its output, and a re-run button. Exportable.
 
 ## Safety and permissions
@@ -84,7 +83,7 @@ Rooms are tasks. Each room has its entries down the side, as in GuildOS.
 Everything GMGenie 0.7.3 does, and where it lives here. Clean-room rule: write from this list and from
 ForeverCore's command output, never with GMGenie's source open alongside.
 
-| GMGenie feature | Overseer equivalent | Improvement the bridge allows |
+| GMGenie feature | ForeverGMPanel equivalent | Improvement the bridge allows |
 |---|---|---|
 | **HUD**: open tickets (online / offline), GM / chat / visible / whisper / fly / speed status and toggles | Desk room header + compact GM bar | State comes from the server, not from parsing toggle replies; fly is re-applied after map change |
 | **Tickets**: read marking, online vs offline (offline in red, hideable), sort by id / name / created / modified / assignee, one-click assign to me, right-click assign to someone else, comments, close, delete, auto-refresh, paging | Desk → Tickets, ticket card | Server pushes ticket changes, so no polling; "who else is reading" works for every GM (GMGenie needed all GMs in one guild) and comments update live |
@@ -117,19 +116,19 @@ system messages that follow.
 
 **But not on the Forever client, as found in game (2026-12-12):** its addon whispers never reach the server and
 it often raises no `CHAT_MSG_ADDON` for whispered replies (the ForeverBots add-on documents both), so every
-command fell back to chat. Overseer now runs chat-mode commands one at a time (their output is matched by
+command fell back to chat. ForeverGMPanel now runs chat-mode commands one at a time (their output is matched by
 timing) and hides background output (ticket refreshes) from the chat frame. The real fix is server-side: let
 `AddonChannelCommandHandler` take requests from the sender's own group/guild addon message, or a dedicated
 prefix, and answer as marked system lines the addon hides, as ForeverBots does for its own prefixes.
 
 **Still worth a ForeverCore script later**, for what no command answers cleanly: a structured online-player list,
 my RBAC permission set (to hide actions I can't use), my GM toggle state, full target info, item-set pieces (the
-client has no API for them), and a near-me spawn list. Those would be new `.overseer ...` commands that print
+client has no API for them), and a near-me spawn list. Those would be new `.gmpanel ...` commands that print
 machine-readable lines over the same channel.
 
 ## Phases
 
-1. **Skeleton**: GuildOS framework stripped of guild code, renamed, window + rooms + compact bar +
+1. **Skeleton**: the UI framework (third-party MIT, see `NOTICE.md`), window + rooms + compact bar +
    minimap button, bridge `HELLO` / `RUN` / `PERMS`, command log.
 2. **GMGenie parity, part 1**: Desk (tickets with read marking / sort / assign / comments), player card
    (spy), whisper / mail / discipline macros, name right-click menus, Travel.
@@ -141,7 +140,7 @@ machine-readable lines over the same channel.
 ## Open decisions
 
 - ~~Bridge or chat first?~~ Neither: TrinityCore's built-in addon channel (above).
-- ~~Name~~: Overseer. ~~Repo~~: local `blairham/Overseer`, no GitHub remote yet.
+- ~~Name~~: ForeverGMPanel. ~~Repo~~: `TrinityForeverCore/Overseer` (it may move to `TrinityForeverCore/ForeverGMPanel`).
 
 ## Built so far (phase 1)
 
@@ -168,4 +167,4 @@ machine-readable lines over the same channel.
 2. GMGenie parity part 1, the rest: whisper / mail / discipline macros, right-click player names in chat and unit
    menus.
 3. Builder part 2: step move / turn, spawn at offset, clickable creature / object links, patterns.
-4. The ForeverCore `.overseer` commands for structured data (above).
+4. The ForeverCore `.gmpanel` commands for structured data (above).
