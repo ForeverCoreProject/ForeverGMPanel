@@ -97,7 +97,7 @@ names, object models, permanent enchants). It only reads; the defaults point at 
 `~/forever-server/data/dbc/enUS`, and `--mysql` / `--dbc` change them. `--only enchants` rebuilds just
 `Data/Enchants.lua`, which needs no database.
 
-See [docs/DESIGN.md](docs/DESIGN.md) for the design and what comes next, and [AGENTS.md](AGENTS.md) for how
+See [docs/DESIGN.md](docs/DESIGN.md) for the design and what comes next, [docs/PARITY.md](docs/PARITY.md) for what is left to port from the original ForeverGM Panel, and [AGENTS.md](AGENTS.md) for how
 the code is laid out.
 
 ## License
