@@ -140,7 +140,7 @@ machine-readable lines over the same channel.
 ## Open decisions
 
 - ~~Bridge or chat first?~~ Neither: TrinityCore's built-in addon channel (above).
-- ~~Name~~: ForeverGMPanel. ~~Repo~~: `TrinityForeverCore/ForeverGMPanel` (moved from `TrinityForeverCore/Overseer`; the original panel by Tempritscher is in its history, up to `de225f8`).
+- ~~Name~~: ForeverGMPanel. ~~Repo~~: `ForeverCoreProject/ForeverGMPanel` (moved from `ForeverCoreProject/Overseer`; the original panel by Tempritscher is in its history, up to `de225f8`).
 
 ## Built so far (phase 1)
 

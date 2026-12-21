@@ -1,6 +1,6 @@
 # ForeverGM Panel
 
-Game master tools for TrinityCore servers, built for [ForeverCore](https://github.com/TrinityForeverCore/ForeverCore)
+Game master tools for TrinityCore servers, built for [ForeverCore](https://github.com/ForeverCoreProject/ForeverCore)
 and the WoW: Forever client (Classic 1.60.1, `## Interface: 16001`). It replaces both Overseer, which it was called
 up to 0.2.1, and the original ForeverGM Panel by Tempritscher.
 
