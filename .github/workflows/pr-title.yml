@@ -71,9 +71,10 @@ jobs:
           # The range is what this release carries: since the last tag, or —
           # before the first release-please release — since release-please was
           # set up, so the history before it is not held to a rule it predates.
-          tag="$(git describe --tags --abbrev=0 --match 'v*' origin/main)"
+          # Before the first release there may be no tag on main at all.
+          tag="$(git describe --tags --abbrev=0 --match 'v*' origin/main 2>/dev/null || true)"
           setup="$(git log --format=%H --diff-filter=A -1 origin/main -- release-please-config.json)"
-          if git merge-base --is-ancestor "$setup" "$tag"; then base="$tag"; else base="$setup^"; fi
+          if [ -n "$tag" ] && git merge-base --is-ancestor "$setup" "$tag"; then base="$tag"; else base="$setup^"; fi
 
           # What release-please reads for a commit, ported from its
           # src/commit.ts: when the merged PR's body contains
