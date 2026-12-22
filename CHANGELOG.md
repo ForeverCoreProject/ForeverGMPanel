@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/ForeverCoreProject/ForeverGMPanel/compare/v0.3.0...v0.3.1) (2026-12-22)
+
+
+### Fixed
+
+* **art:** store the GuildOS-derived textures as .tga, not .blp ([#6](https://github.com/ForeverCoreProject/ForeverGMPanel/issues/6)) ([f654662](https://github.com/ForeverCoreProject/ForeverGMPanel/commit/f654662afaf881980c94ab642fa616285541fa24))
+
 ## [0.3.0](https://github.com/ForeverCoreProject/ForeverGMPanel/compare/v0.2.1...v0.3.0) (2026-12-21)
 
 
