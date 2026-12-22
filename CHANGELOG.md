@@ -1,6 +1,6 @@
 # Changelog
 
-## [0.3.0](https://github.com/TrinityForeverCore/ForeverGMPanel/compare/v0.2.1...v0.3.0) (2026-12-21)
+## [0.3.0](https://github.com/ForeverCoreProject/ForeverGMPanel/compare/v0.2.1...v0.3.0) (2026-12-21)
 
 
 ### ⚠ BREAKING CHANGES
@@ -9,7 +9,7 @@
 
 ### Added
 
-* replace the panel with the addon formerly called Overseer, under GPL-2.0-or-later ([60585df](https://github.com/TrinityForeverCore/ForeverGMPanel/commit/60585df24737056669f9171a07f0166f7f2e8e15))
+* replace the panel with the addon formerly called Overseer, under GPL-2.0-or-later ([60585df](https://github.com/ForeverCoreProject/ForeverGMPanel/commit/60585df24737056669f9171a07f0166f7f2e8e15))
 
 ## [0.2.1](https://github.com/blairham/Overseer/compare/v0.2.0...v0.2.1) (2026-12-20)
 
